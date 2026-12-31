@@ -1,118 +1,112 @@
 <!DOCTYPE html>
-<html lang="ja" prefix="og: https://ogp.me/ns#">
+<html lang="ja">
 
 <head>
 	<meta charset="utf-8">
-	<title>ALL WORKS｜Development Archive</title>
-	<link rel="stylesheet" href="css/reset.css">
-	<link rel="stylesheet" href="css/style.css">
-	<link rel="stylesheet" href="css/all_works.css">
-
-
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>All Works｜Development Archive</title>
+	<meta name="description" content="これまでに制作した Web サイトとアプリの一覧です。">
 	<link rel="icon" href="favicon.ico">
-	<link rel="apple-touch-icon" href="../apple-touch-icon.png" sizes="180x180">
-	<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&display=swap"
-		rel="stylesheet">
-
-	<meta name="description" content="Development Project">
-	<meta name="viewport" content="width=device-width">
+	<link rel="apple-touch-icon" href="apple-touch-icon.png" sizes="180x180">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="css/new.css">
+	<script src="js/new.js" defer></script>
 	<script src="js/all_works.js" defer></script>
-	<script src="js/common.js" defer></script>
 </head>
 
 <body>
-	<header>
-		<div id="header_area">
-			<h1><a href="index.html"><img src="image/logo2.png" class="spin" alt=""></a></h1>
-			<nav>
-				<input id="sp_gnavi_check" type="checkbox">
-				<label id="sp_gnavi_btn" for="sp_gnavi_check">
-					<span></span></label>
-				<div id="gnavi">
-					<ul>
-						<li><a class="now" href="index.html">Home</a></li>
-						<li><a href="index.html#info">News</a></li>
-						<li><a href="skill.html">Skills</a></li>
-						<li><a href="all_works.html">All Works</a></li>
-						<li><a href="contact.html">Contact</a></li>
-						<li class="with-line hd"><a href="all_works.html?category=django">Django</a></li>
-						<li class="hd"><a href="all_works.html?category=web">WEB</a></li>
-					</ul>
-				</div>
-				<!-- <a class="cta-btn" href="contact.html">Get Proposal</a> -->
-			</nav>
-		</div>
+	<header class="header">
+		<a class="header__logo" href="index.html"><img src="image/logo2.png" width="986" height="885" alt="トップページ"></a>
+		<nav class="header__nav" aria-label="メイン">
+			<ul>
+				<li><a href="index.html">Home</a></li>
+				<li><a href="index.html#news">News</a></li>
+				<li><a href="skill.html">Skills</a></li>
+				<li><a href="all_works.html" aria-current="page">All Works</a></li>
+				<li><a href="contact.html">Contact</a></li>
+				<li class="is-category"><a href="all_works.html?category=django">Django</a></li>
+				<li><a href="all_works.html?category=web">WEB</a></li>
+			</ul>
+		</nav>
+		<button class="menu-button" type="button" data-menu-open aria-haspopup="dialog" aria-label="メニューを開く"></button>
 	</header>
-	<main>
-		<div id="loader" class="loader"><img src="image/loading.jpg" alt=""></div>
-		<div class="title">
-			<h2>ALL WORKS</h2>
+
+	<main class="works">
+		<h1>All Works</h1>
+
+		<div class="filter" role="group" aria-label="作品の絞り込み">
+			<button type="button" data-filter="all" aria-pressed="true">ALL</button>
+			<button type="button" data-filter="django" aria-pressed="false">Django</button>
+			<button type="button" data-filter="react" aria-pressed="false">React / Next.js</button>
+			<button type="button" data-filter="web" aria-pressed="false">WEB</button>
 		</div>
 
-		<div class="project-filter">
-			<span class="filter-btn now" data-filter="all">All</span>
-			<span class="filter-btn" data-filter="django">Django</span>
-			<span class="filter-btn" data-filter="react">React / Next.js</span>
-			<span class="filter-btn" data-filter="web">WEB</span>
-		</div>
-
-		<div class="project-list">
-			<div class="project-item" data-category="web">
-				<a href="/project/htmlcss/ryokan/index.html">
-					<img src="image/info_ryokan.jpg" alt="">
-					<p class="project-title">旅館サイト</p>
+		<ul class="works-list">
+			<li class="work-card" data-category="web">
+				<a href="project/htmlcss/ryokan/index.html">
+					<img src="image/info_ryokan.jpg" alt="" loading="lazy">
+					<span>旅館サイト</span>
 				</a>
-			</div>
-			<div class="project-item" data-category="django">
-				<a href="/project/django/hondana/index.html">
-					<img src="image/hondana_picture.jpg" alt="">
-					<p class="project-title">本棚アプリ</p>
+			</li>
+			<li class="work-card" data-category="web">
+				<a href="project/htmlcss/cafe/index.html">
+					<img class="is-cafe" src="image/coffee_shop.jpg" alt="" loading="lazy">
+					<span>カフェサイト</span>
 				</a>
-			</div>
-			<div class="project-item" data-category="web">
-				<a href="/project/htmlcss/cafe/index.html">
-					<img src="image/coffee_shop.jpg" alt="">
-					<p class="project-title">Cafeサイト</p>
+			</li>
+			<li class="work-card" data-category="react django">
+				<a href="project/react/memo/index.html">
+					<img src="project/react/memo/image/top1.webp" alt="" loading="lazy">
+					<span>メモアプリ</span>
 				</a>
-			</div>
-			<div class="project-item" data-category="react django">
-				<a href="/project/react/memo/index.html">
-					<img src="image/memo_picture.png" alt="">
-					<p class="project-title">Memoアプリ</p>
+			</li>
+			<li class="work-card" data-category="django">
+				<a href="project/django/todo/index.html">
+					<img src="image/todo.webp" alt="" loading="lazy">
+					<span>Todoアプリ</span>
 				</a>
-			</div>
-			<div class="project-item" data-category="django">
-				<a href="/project/django/todo/index.html">
-					<img src="image/todo.jpg" alt="">
-					<p class="project-title">Todoアプリ</p>
+			</li>
+			<li class="work-card" data-category="django">
+				<a href="project/django/snippet/index.html">
+					<img src="image/snippet_drawer.webp" alt="" loading="lazy">
+					<span>Snippetアプリ</span>
 				</a>
-			</div>
-			<div class="project-item" data-category="django">
-				<a href="/project/django/snippet/index.html">
-					<img src="image/snippet_picture.png" alt="">
-					<p class="project-title">Snippetアプリ</p>
+			</li>
+			<li class="work-card" data-category="react django">
+				<a href="project/react/crm/index.html">
+					<img src="image/crm_meeting.webp" alt="" loading="lazy">
+					<span>CRMアプリ</span>
 				</a>
-			</div>
-			<div class="project-item" data-category="react django">
-				<a href="/project/react/crm/index.html">
-					<img src="image/test2.jpg" alt="">
-					<p class="project-title">CRMアプリ</p>
-				</a>
-			</div>
-		</div>
+			</li>
+		</ul>
 	</main>
 
-	<footer>
-		<div id="footer_inner">
-			<address>
-				<h3>Development Archive</h3>
-				■TEL：（削除）<br>
-				■Mail：taku26841397@gmail.com<br>
-				</p>
-			</address>
-			<p id="copyright"><small>&copy; 2026 Development Archive</small></p>
-		</div>
+	<!-- ページへのリンクはヘッダーにあるので、ここでは繰り返さない -->
+	<footer class="footer">
+		<h2>Contact</h2>
+		<p><a href="mailto:taku26841397@gmail.com">taku26841397@gmail.com</a></p>
+		<p><a href="https://github.com/taku26841397">GitHub</a></p>
+		<small>&copy; 2026 Development Archive</small>
 	</footer>
+
+	<dialog class="menu" aria-label="メニュー">
+		<div class="header">
+			<button class="menu-button" type="button" data-menu-close aria-label="メニューを閉じる"></button>
+		</div>
+		<nav>
+			<ul>
+				<li><a href="index.html">Home</a></li>
+				<li><a href="index.html#news">News</a></li>
+				<li><a href="skill.html">Skills</a></li>
+				<li><a href="all_works.html" aria-current="page">All Works</a></li>
+				<li><a href="contact.html">Contact</a></li>
+				<li class="is-category"><a href="all_works.html?category=django">Django</a></li>
+				<li><a href="all_works.html?category=web">WEB</a></li>
+			</ul>
+		</nav>
+	</dialog>
 </body>
 
 </html>

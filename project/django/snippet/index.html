@@ -2,126 +2,126 @@
 <html lang="ja">
 
 <head>
-    <meta charset="utf-8">
-    <title>Snippet App｜Development Archive</title>
-
-
-
-    <link rel="stylesheet" href="../../../css/reset.css">
-    <link rel="stylesheet" href="../../../css/style.css">
-    <link rel="stylesheet" href="../../../css/all_works.css">
-    <link rel="stylesheet" href="../../css/common.css">
-
-
-    <link rel="icon" href="/favicon.ico">
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
-    <link
-        href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500&family=Montserrat:wght@300;400;500&display=swap"
-        rel="stylesheet">
-
-    <script src="../../../js/all_works.js" defer></script>
-    <script src="../../js/include.js" defer></script>
-
-
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Snippetアプリ｜Development Archive</title>
+	<meta name="description" content="コードやプロンプトを整理・検索できる、Django アプリの概要です。">
+	<link rel="icon" href="../../../favicon.ico">
+	<link rel="apple-touch-icon" href="../../../apple-touch-icon.png" sizes="180x180">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="../../../css/new.css">
+	<script src="../../../js/new.js" defer></script>
 </head>
 
 <body>
-    <div data-include="../../base/header.html"></div>
+	<header class="header">
+		<a class="header__logo" href="../../../index.html"><img src="../../../image/logo2.png" width="986" height="885" alt="トップページ"></a>
+		<nav class="header__nav" aria-label="メイン">
+			<ul>
+				<li><a href="../../../index.html">Home</a></li>
+				<li><a href="../../../index.html#news">News</a></li>
+				<li><a href="../../../skill.html">Skills</a></li>
+				<li><a href="../../../all_works.html" aria-current="true">All Works</a></li>
+				<li><a href="../../../contact.html">Contact</a></li>
+				<li class="is-category"><a href="../../../all_works.html?category=django">Django</a></li>
+				<li><a href="../../../all_works.html?category=web">WEB</a></li>
+			</ul>
+		</nav>
+		<button class="menu-button" type="button" data-menu-open aria-haspopup="dialog" aria-label="メニューを開く"></button>
+	</header>
 
-    <main>
-        <div class="project-info-block">
-            <p class="project-tech">Django HTML/CSS/JS</p>
-            <p class="project-name">Snippet App</p>
-        </div>
-        <div class="project-hero-wrap">
-            <div class="project-hero-overlay">
-                <a href="https://snippets.taku-archive.dev/" class="hero-btn" target="_blank">Visit App</a>
-                <a href="https://github.com/taku26841397/portfolio_snippets" class="hero-btn" target="_blank">GitHub</a>
-            </div>
-            <div class="test_user">
-                <strong>Test User (for login)</strong><br>
-                Username: <strong>testuser</strong><br>
-                Password: <strong>testpass123</strong>
-            </div>
+	<main class="project">
+		<p class="project__category">Django</p>
+		<h1>Snippetアプリ</h1>
+		<div class="project__links">
+			<a href="https://snippets.taku-archive.dev/" target="_blank" rel="noopener">Visit App</a>
+			<a href="https://github.com/taku26841397/portfolio_snippets" target="_blank" rel="noopener">GitHub</a>
+		</div>
+		<div class="test-user">
+			<p>Test User (for login)</p>
+			<dl>
+				<div><dt>Username:</dt><dd>testuser</dd></div>
+				<div><dt>Password:</dt><dd>testpass123</dd></div>
+			</dl>
+		</div>
 
+		<!-- スクロールすると、次の画面が前の画面に重なる -->
+		<div class="screens" style="--ratio: 2.046">
+			<img class="is-cropped" style="--focus: 50% 50%" src="image/top1.webp" width="1536" height="808" alt="コードの書かれた紙が入った、フォルダーのイラスト">
+			<img src="image/top2.webp" width="1893" height="925" alt="Tools Dashboard の画面。スニペット、テキスト、画像の3つの入口" loading="lazy">
+		</div>
 
-            <div class="project-image-frame">
-                <div class="project-hero-images">
-                    <img src="image/top1.webp" alt="">
-                    <img src="image/top2.webp" alt="">
-                </div>
-            </div>
+		<div class="project__detail">
+			<section>
+				<h2>Overview</h2>
+				<p>コードスニペット・テキストプロンプト・画像プロンプトをカテゴリ別に整理・検索・管理できる Django アプリです。Function-Based Views（FBV）を採用し、認証・カテゴリ管理・検索機能・CRUD機能を実装しています。</p>
+				<p>本番環境は Oracle Cloud Infrastructure（OCI）上に構築し、PostgreSQL・Gunicorn・Nginx・Let's Encrypt を利用した構成で運用しています。</p>
+				<p>Renderでの運用からOCIへの移行を行い、Linuxサーバー構築からHTTPS化までを自身で実装しました。</p>
+			</section>
+			<section>
+				<h2>Tech Stack</h2>
+				<ul>
+					<li>Python / Django</li>
+					<li>PostgreSQL</li>
+					<li>HTML / CSS / JavaScript</li>
+					<li>Bootstrap 5</li>
+					<li>Pillow（画像アップロード機能）</li>
+					<li>Oracle Cloud Infrastructure (OCI)</li>
+					<li>Ubuntu</li>
+					<li>Nginx</li>
+					<li>Gunicorn</li>
+					<li>Let's Encrypt</li>
+				</ul>
+			</section>
+			<section>
+				<h2>Features</h2>
+				<ul>
+					<li>スニペット管理 — コードの登録・編集・削除・検索</li>
+					<li>プロンプト管理 — テキスト生成AI向けプロンプトの管理</li>
+					<li>画像プロンプト管理 — 画像生成AI向けプロンプトの管理</li>
+					<li>画像アップロード機能 — ImagePromptへの画像登録・管理</li>
+					<li>カテゴリ機能 — 言語・カテゴリ・サブカテゴリによる整理</li>
+					<li>サイト内検索 — Snippet / Prompt / ImagePrompt 横断検索</li>
+					<li>認証機能 — ログイン・ログアウト・アクセス制御</li>
+				</ul>
+			</section>
+			<section>
+				<h2>Key Points</h2>
+				<p>クラスベースビューではなく Function-Based Views を採用し、リクエストからレスポンスまでの流れを把握しやすい構成としています。</p>
+				<p>本番環境では Oracle Cloud 上に Ubuntu サーバーを構築し、PostgreSQL・Gunicorn・Nginx を利用した構成で運用しています。</p>
+				<p>また、独自ドメインの設定・HTTPS化・Static/Media配信・Gunicornのsystemd自動起動設定まで実施し、アプリケーション開発だけでなくインフラ構築まで含めて経験しました。</p>
+			</section>
+		</div>
 
-        </div>
+		<a class="more" href="../../../all_works.html">作品一覧を見る</a>
+	</main>
 
+	<!-- ページへのリンクはヘッダーにあるので、ここでは繰り返さない -->
+	<footer class="footer">
+		<h2>Contact</h2>
+		<p><a href="mailto:taku26841397@gmail.com">taku26841397@gmail.com</a></p>
+		<p><a href="https://github.com/taku26841397">GitHub</a></p>
+		<small>&copy; 2026 Development Archive</small>
+	</footer>
 
-
-        <div class="project-detail">
-
-            <section class="project-section">
-                <h3>Overview</h3>
-                <p>
-                    コードスニペット・テキストプロンプト・画像プロンプトをカテゴリ別に整理・検索・管理できる Django アプリです。
-                    Function-Based Views（FBV）を採用し、認証・カテゴリ管理・検索機能・CRUD機能を実装しています。<br><br>
-
-                    本番環境は Oracle Cloud Infrastructure（OCI）上に構築し、
-                    PostgreSQL・Gunicorn・Nginx・Let's Encrypt を利用した構成で運用しています。<br><br>
-
-                    Renderでの運用からOCIへの移行を行い、
-                    Linuxサーバー構築からHTTPS化までを自身で実装しました。
-                </p>
-            </section>
-
-            <section class="project-section">
-                <h3>Tech Stack</h3>
-                <ul class="tech-list">
-                    <li>Python / Django</li>
-                    <li>PostgreSQL</li>
-                    <li>HTML / CSS / JavaScript</li>
-                    <li>Bootstrap 5</li>
-                    <li>Pillow（画像アップロード機能）</li>
-                    <li>Oracle Cloud Infrastructure (OCI)</li>
-                    <li>Ubuntu</li>
-                    <li>Nginx</li>
-                    <li>Gunicorn</li>
-                    <li>Let's Encrypt</li>
-                </ul>
-            </section>
-
-            <section class="project-section">
-                <h3>Features</h3>
-                <ul class="feature-list">
-                    <li>スニペット管理 — コードの登録・編集・削除・検索</li>
-                    <li>プロンプト管理 — テキスト生成AI向けプロンプトの管理</li>
-                    <li>画像プロンプト管理 — 画像生成AI向けプロンプトの管理</li>
-                    <li>画像アップロード機能 — ImagePromptへの画像登録・管理</li>
-                    <li>カテゴリ機能 — 言語・カテゴリ・サブカテゴリによる整理</li>
-                    <li>サイト内検索 — Snippet / Prompt / ImagePrompt 横断検索</li>
-                    <li>認証機能 — ログイン・ログアウト・アクセス制御</li>
-                </ul>
-            </section>
-
-            <section class="project-section">
-                <h3>Key Points</h3>
-                <p>
-                    クラスベースビューではなく Function-Based Views を採用し、
-                    リクエストからレスポンスまでの流れを把握しやすい構成としています。<br><br>
-
-                    本番環境では Oracle Cloud 上に Ubuntu サーバーを構築し、
-                    PostgreSQL・Gunicorn・Nginx を利用した構成で運用しています。<br><br>
-
-                    また、独自ドメインの設定・HTTPS化・Static/Media配信・
-                    Gunicornのsystemd自動起動設定まで実施し、
-                    アプリケーション開発だけでなくインフラ構築まで含めて経験しました。
-                </p>
-            </section>
-
-        </div>
-    </main>
-
-    <!-- 共通フッター -->
-    <div data-include="../../base/footer.html"></div>
-
+	<dialog class="menu" aria-label="メニュー">
+		<div class="header">
+			<button class="menu-button" type="button" data-menu-close aria-label="メニューを閉じる"></button>
+		</div>
+		<nav>
+			<ul>
+				<li><a href="../../../index.html">Home</a></li>
+				<li><a href="../../../index.html#news">News</a></li>
+				<li><a href="../../../skill.html">Skills</a></li>
+				<li><a href="../../../all_works.html" aria-current="true">All Works</a></li>
+				<li><a href="../../../contact.html">Contact</a></li>
+				<li class="is-category"><a href="../../../all_works.html?category=django">Django</a></li>
+				<li><a href="../../../all_works.html?category=web">WEB</a></li>
+			</ul>
+		</nav>
+	</dialog>
 </body>
 
 </html>

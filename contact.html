@@ -3,115 +3,121 @@
 
 <head>
 	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<title>Contact｜Development Archive</title>
-	<link rel="stylesheet" href="css/reset.css">
-	<link rel="stylesheet" href="css/style.css">
-	<link rel="icon" href="">
+	<meta name="description" content="お仕事のご相談や、作品へのご質問の受付ページです。">
+	<link rel="icon" href="favicon.ico">
 	<link rel="apple-touch-icon" href="apple-touch-icon.png" sizes="180x180">
-	<meta name="description" content="Development Archive">
-	<meta name="viewport" content="width=device-width">
-	<script src="js/common.js" defer></script>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="css/new.css">
+	<script src="js/new.js" defer></script>
+	<script src="js/contact.js" defer></script>
 </head>
 
 <body>
-	<header>
-		<div id="header_area">
-			<h1><a href="index.html"><img src="image/logo2.png" class="spin" alt=""></a></h1>
-			<nav>
-				<input id="sp_gnavi_check" type="checkbox">
-				<label id="sp_gnavi_btn" for="sp_gnavi_check">
-					<span></span></label>
-				<div id="gnavi">
-					<ul>
-						<li><a href="index.html">Home</a></li>
-						<li><a href="index.html#info">News</a></li>
-						<li><a href="skill.html">Skills</a></li>
-						<li><a href="all_works.html">All Works</a></li>
-						<li><a href="contact.html">Contact</a></li>
-						<li class="with-line hd"><a href="all_works.html?category=django">Django</a></li>
-						<li class="hd"><a href="all_works.html?category=web">WEB</a></li>
-					</ul>
-				</div>
-				<!-- <a class="cta-btn" href="contact.html">Get Proposal</a> -->
-			</nav>
-		</div>
+	<header class="header">
+		<a class="header__logo" href="index.html"><img src="image/logo2.png" width="986" height="885" alt="トップページ"></a>
+		<nav class="header__nav" aria-label="メイン">
+			<ul>
+				<li><a href="index.html">Home</a></li>
+				<li><a href="index.html#news">News</a></li>
+				<li><a href="skill.html">Skills</a></li>
+				<li><a href="all_works.html">All Works</a></li>
+				<li><a href="contact.html" aria-current="page">Contact</a></li>
+				<li class="is-category"><a href="all_works.html?category=django">Django</a></li>
+				<li><a href="all_works.html?category=web">WEB</a></li>
+			</ul>
+		</nav>
+		<button class="menu-button" type="button" data-menu-open aria-haspopup="dialog" aria-label="メニューを開く"></button>
 	</header>
-	<main>
-		<div id="loader" class="loader"><img src="image/loading.webp" alt=""></div>
-		<article>
-			<ol id="breadcrumb">
-				<li><a href="index.html">トップ</a></li>
-				<li>お問い合わせ（準備中）</li>
-			</ol>
-			<h1>お問い合わせ（準備中）</h1>
-			<p>お問い合わせやご予約は、以下の電話番号またはフォームへお願いします。<br>
-				フォームによるお問い合わせについては、ご回答に多少お時間をいただく可能性がございます。お急ぎの場合は、お電話でお問い合わせください。</p>
-			<section>
-				<h2>お電話によるお問い合わせ</h2>
-				<ul>
-					<li>電話番号：<a>（削除）</a></li>
-				</ul>
-			</section>
-			<section>
-				<h2>フォームによるお問い合わせ</h2>
-				<p>以下のフォームにご記入の上、送信してください。</p>
-				<form>
-					<p>
-						<label for="username">お名前（必須）：
-							<input type="text" name="username" class="input" id="username" placeholder="全角で入力してください。"
-								required>
-						</label>
-					</p>
-					<p>
-						<label for="userfurigana">フリガナ（任意）：
-							<input type="text" name="userfurigana" class="input" id="userfurigana"
-								placeholder="全角カタカナで入力してください。">
-						</label>
-					</p>
-					<p>
-						<label for="usertel">電話番号（必須）：
-							<input type="tel" name="usertel" class="input" id="usertel"
-								placeholder="ハイフンなしの半角数字で入力してください。" required>
-						</label>
-					</p>
-					<p>
-						<label for="usermail">メールアドレス（必須）：
-							<input type="email" name="usermail" class="input" id="usermail" placeholder="半角で入力してください。"
-								required>
-						</label>
-					</p>
-					<p>
-						<label for="usermail2">メールアドレス［確認用］（必須）：
-							<input type="email" name="usermail2" class="input" id="usermail2" placeholder="半角で入力してください。"
-								required>
-						</label>
-					</p>
 
-					<p>
-						<label for="usercomment">お問い合わせ内容：
-							<textarea name="usercomment" class="input" id="usercomment"
-								placeholder="できるだけ具体的な内容を入力してください。"></textarea>
-						</label>
-					</p>
-					<p>
-						<button type="submit">送信</button>
-					</p>
-				</form>
-			</section>
-		</article>
-		<p id="totop"><a href="#">このページの先頭へ</a></p>
+	<main class="contact">
+		<h1>Contact</h1>
+		<p>お仕事のご相談や、作品へのご質問をお待ちしています。</p>
+		<p class="contact__notice">メールでも受け付けています。<a href="mailto:taku26841397@gmail.com">taku26841397@gmail.com</a></p>
+
+		<!-- エラー文は js/contact.js で出す。novalidate で、ブラウザ標準の吹き出しだけを止める -->
+		<!-- 送信先は、Snippetアプリのサーバーにある受付（inquiry アプリ） -->
+		<form class="form" action="https://snippets.taku-archive.dev/contact/" method="post" novalidate data-contact-form>
+			<!-- 自動の迷惑送信を見分ける欄。人には見えず、読み上げもされない -->
+			<div hidden><input type="text" name="website" tabindex="-1" autocomplete="off"></div>
+			<div class="field">
+				<label for="username">お名前<small>必須</small></label>
+				<div>
+					<p class="field__hint" id="username-hint">全角で入力してください。</p>
+					<input type="text" name="username" id="username" maxlength="50" aria-describedby="username-hint username-error" autocomplete="name" required>
+					<p class="field__error" id="username-error" hidden></p>
+				</div>
+			</div>
+			<div class="field">
+				<label for="userfurigana">フリガナ<small>任意</small></label>
+				<div>
+					<p class="field__hint" id="userfurigana-hint">全角カタカナで入力してください。</p>
+					<input type="text" name="userfurigana" id="userfurigana" maxlength="50" aria-describedby="userfurigana-hint userfurigana-error">
+					<p class="field__error" id="userfurigana-error" hidden></p>
+				</div>
+			</div>
+			<div class="field">
+				<label for="usertel">電話番号<small>任意</small></label>
+				<div>
+					<p class="field__hint" id="usertel-hint">ハイフンなしの半角数字で入力してください。</p>
+					<input type="tel" name="usertel" id="usertel" aria-describedby="usertel-hint usertel-error" autocomplete="tel" inputmode="numeric">
+					<p class="field__error" id="usertel-error" hidden></p>
+				</div>
+			</div>
+			<div class="field">
+				<label for="usermail">メールアドレス<small>必須</small></label>
+				<div>
+					<p class="field__hint" id="usermail-hint">半角で入力してください。例：name@example.com</p>
+					<input type="email" name="usermail" id="usermail" aria-describedby="usermail-hint usermail-error" autocomplete="email" required>
+					<p class="field__error" id="usermail-error" hidden></p>
+				</div>
+			</div>
+			<div class="field">
+				<label for="usermail2">メールアドレス（確認用）<small>必須</small></label>
+				<div>
+					<p class="field__hint" id="usermail2-hint">確認のため、もう一度入力してください。</p>
+					<input type="email" name="usermail2" id="usermail2" aria-describedby="usermail2-hint usermail2-error" autocomplete="off" required>
+					<p class="field__error" id="usermail2-error" hidden></p>
+				</div>
+			</div>
+			<div class="field">
+				<label for="usercomment">お問い合わせ内容<small>必須</small></label>
+				<div>
+					<p class="field__hint" id="usercomment-hint">できるだけ具体的に入力してください。</p>
+					<textarea name="usercomment" id="usercomment" maxlength="5000" aria-describedby="usercomment-hint usercomment-error" required rows="8"></textarea>
+					<p class="field__error" id="usercomment-error" hidden></p>
+				</div>
+			</div>
+			<button class="button" type="submit">送信する</button>
+			<p class="form__status" role="status" data-form-status></p>
+		</form>
 	</main>
-	<footer>
-		<div id="footer_inner">
-			<address>
-				<h3>Development Archive</h3>
-				<p>■現住所：（削除）<br>
-					■TEL：（削除）<br>
-				</p>
-			</address>
-			<p id="copyright"><small>&copy; 2026 Development Archive</small></p>
-		</div>
+
+	<!-- ページへのリンクはヘッダーにあるので、ここでは繰り返さない -->
+	<footer class="footer">
+		<p><a href="https://github.com/taku26841397">GitHub</a></p>
+		<small>&copy; 2026 Development Archive</small>
 	</footer>
+
+	<dialog class="menu" aria-label="メニュー">
+		<div class="header">
+			<button class="menu-button" type="button" data-menu-close aria-label="メニューを閉じる"></button>
+		</div>
+		<nav>
+			<ul>
+				<li><a href="index.html">Home</a></li>
+				<li><a href="index.html#news">News</a></li>
+				<li><a href="skill.html">Skills</a></li>
+				<li><a href="all_works.html">All Works</a></li>
+				<li><a href="contact.html" aria-current="page">Contact</a></li>
+				<li class="is-category"><a href="all_works.html?category=django">Django</a></li>
+				<li><a href="all_works.html?category=web">WEB</a></li>
+			</ul>
+		</nav>
+	</dialog>
 </body>
 
 </html>

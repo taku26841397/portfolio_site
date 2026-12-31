@@ -1,53 +1,43 @@
 <!DOCTYPE html>
-<html lang="ja" prefix="og: https://ogp.me/ns#">
+<html lang="ja">
 
 <head>
 	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<title>Skills｜Development Archive</title>
-	<link rel="stylesheet" href="css/reset.css">
-	<link rel="stylesheet" href="css/style.css">
-	<link rel="stylesheet" href="css/skill.css">
+	<meta name="description" content="使用しているプログラミング言語、フレームワーク、インフラなどの一覧です。">
 	<link rel="icon" href="favicon.ico">
 	<link rel="apple-touch-icon" href="apple-touch-icon.png" sizes="180x180">
-	<meta name="description" content="Development Skill Set">
-	<meta name="viewport" content="width=device-width">
-	<script src="js/common.js" defer></script>
-
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="css/new.css">
+	<script src="js/new.js" defer></script>
 </head>
 
 <body>
-	<header>
-		<div id="header_area">
-			<h1><a href="index.html"><img src="image/logo2.png" class="spin" alt=""></a></h1>
-			<nav>
-				<input id="sp_gnavi_check" type="checkbox">
-				<label id="sp_gnavi_btn" for="sp_gnavi_check">
-					<span></span></label>
-				<div id="gnavi">
-					<ul>
-						<li><a class="now" href="index.html">Home</a></li>
-						<li><a href="index.html#info">News</a></li>
-						<li><a href="skill.html">Skills</a></li>
-						<li><a href="all_works.html">All Works</a></li>
-						<li><a href="contact.html">Contact</a></li>
-						<li class="with-line hd"><a href="all_works.html?category=django">Django</a></li>
-						<li class="hd"><a href="all_works.html?category=web">WEB</a></li>
-					</ul>
-				</div>
-				<!-- <a class="cta-btn" href="contact.html">Get Proposal</a> -->
-			</nav>
-		</div>
+	<header class="header">
+		<a class="header__logo" href="index.html"><img src="image/logo2.png" width="986" height="885" alt="トップページ"></a>
+		<nav class="header__nav" aria-label="メイン">
+			<ul>
+				<li><a href="index.html">Home</a></li>
+				<li><a href="index.html#news">News</a></li>
+				<li><a href="skill.html" aria-current="page">Skills</a></li>
+				<li><a href="all_works.html">All Works</a></li>
+				<li><a href="contact.html">Contact</a></li>
+				<li class="is-category"><a href="all_works.html?category=django">Django</a></li>
+				<li><a href="all_works.html?category=web">WEB</a></li>
+			</ul>
+		</nav>
+		<button class="menu-button" type="button" data-menu-open aria-haspopup="dialog" aria-label="メニューを開く"></button>
 	</header>
-	<main>
-		<div id="loader" class="loader"><img src="image/loading.webp" alt=""></div>
-		<div id="mainvisual_skill">
-			<h2>Skills</h2>
-		</div>
 
-		<section class="skill-wrap">
+	<main class="skills">
+		<h1>Skills</h1>
 
-			<div class="skill-card">
-				<h3>Coding Languages</h3>
+		<div class="skills__list">
+			<section>
+				<h2>Coding Languages</h2>
 				<ul>
 					<li>Python</li>
 					<li>JavaScript</li>
@@ -56,22 +46,19 @@
 					<li>SQL</li>
 					<li>VBA</li>
 				</ul>
-			</div>
-
-			<div class="skill-card">
-				<h3>Frameworks</h3>
+			</section>
+			<section>
+				<h2>Frameworks</h2>
 				<ul>
 					<li>Django</li>
 					<li>Bootstrap 5</li>
 					<li>Django Template</li>
 					<li>Next.js</li>
 					<li>React</li>
-
 				</ul>
-			</div>
-
-			<div class="skill-card">
-				<h3>Infrastructure</h3>
+			</section>
+			<section>
+				<h2>Infrastructure</h2>
 				<ul>
 					<li>Oracle Cloud Infrastructure (OCI)</li>
 					<li>Ubuntu</li>
@@ -79,18 +66,16 @@
 					<li>Gunicorn</li>
 					<li>SSL/TLS (Let's Encrypt)</li>
 				</ul>
-			</div>
-
-			<div class="skill-card">
-				<h3>Databases</h3>
+			</section>
+			<section>
+				<h2>Databases</h2>
 				<ul>
 					<li>PostgreSQL</li>
 					<li>SQLite</li>
 				</ul>
-			</div>
-
-			<div class="skill-card">
-				<h3>Tools & Platforms</h3>
+			</section>
+			<section>
+				<h2>Tools &amp; Platforms</h2>
 				<ul>
 					<li>Git / GitHub</li>
 					<li>GitHub Actions</li>
@@ -98,10 +83,9 @@
 					<li>Palantir Foundry</li>
 					<li>Miniconda</li>
 				</ul>
-			</div>
-
-			<div class="skill-card">
-				<h3>Other Skills</h3>
+			</section>
+			<section>
+				<h2>Other Skills</h2>
 				<ul>
 					<li>REST API 開発</li>
 					<li>CRUD アプリケーション開発</li>
@@ -109,47 +93,34 @@
 					<li>AIツール活用</li>
 					<li>業務改善・自動化</li>
 				</ul>
-			</div>
-
-		</section>
-		</section>
-
-
-		<a id="pagetop" href="#">
-			<div id="pagetop_inner"></div>
-		</a>
-	</main>
-	<footer>
-		<div id="footer_inner">
-			<address>
-				<h3>Development Archive</h3>
-				■TEL：（削除）<br>
-				■Mail：taku26841397@gmail.com<br>
-				</p>
-			</address>
-			<p id="copyright"><small>&copy; 2026 Development Archive</small></p>
+			</section>
 		</div>
+	</main>
+
+	<!-- ページへのリンクはヘッダーにあるので、ここでは繰り返さない -->
+	<footer class="footer">
+		<h2>Contact</h2>
+		<p><a href="mailto:taku26841397@gmail.com">taku26841397@gmail.com</a></p>
+		<p><a href="https://github.com/taku26841397">GitHub</a></p>
+		<small>&copy; 2026 Development Archive</small>
 	</footer>
-	<script>
-		document.addEventListener("DOMContentLoaded", () => {
-			const cards = document.querySelectorAll(".skill-card");
 
-			const observer = new IntersectionObserver(entries => {
-				entries.forEach(entry => {
-					if (entry.isIntersecting) {
-						entry.target.classList.add("show");
-					}
-				});
-			}, {
-				threshold: 0.2
-			});
-
-			cards.forEach(card => observer.observe(card));
-		});
-
-
-
-	</script>
+	<dialog class="menu" aria-label="メニュー">
+		<div class="header">
+			<button class="menu-button" type="button" data-menu-close aria-label="メニューを閉じる"></button>
+		</div>
+		<nav>
+			<ul>
+				<li><a href="index.html">Home</a></li>
+				<li><a href="index.html#news">News</a></li>
+				<li><a href="skill.html" aria-current="page">Skills</a></li>
+				<li><a href="all_works.html">All Works</a></li>
+				<li><a href="contact.html">Contact</a></li>
+				<li class="is-category"><a href="all_works.html?category=django">Django</a></li>
+				<li><a href="all_works.html?category=web">WEB</a></li>
+			</ul>
+		</nav>
+	</dialog>
 </body>
 
 </html>

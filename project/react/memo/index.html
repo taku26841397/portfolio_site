@@ -2,109 +2,108 @@
 <html lang="ja">
 
 <head>
-    <meta charset="utf-8">
-    <title>Snippet App｜Development Archive</title>
-
-
-
-    <link rel="stylesheet" href="../../../css/reset.css">
-    <link rel="stylesheet" href="../../../css/style.css">
-    <link rel="stylesheet" href="../../../css/all_works.css">
-    <link rel="stylesheet" href="../../css/common.css">
-
-
-    <link rel="icon" href="/favicon.ico">
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
-    <link
-        href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500&family=Montserrat:wght@300;400;500&display=swap"
-        rel="stylesheet">
-
-    <script src="../../../js/all_works.js" defer></script>
-    <script src="../../js/include.js" defer></script>
-
-
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>メモアプリ｜Development Archive</title>
+	<meta name="description" content="React の入門として制作した、シンプルなメモアプリの概要です。">
+	<link rel="icon" href="../../../favicon.ico">
+	<link rel="apple-touch-icon" href="../../../apple-touch-icon.png" sizes="180x180">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="../../../css/new.css">
+	<script src="../../../js/new.js" defer></script>
 </head>
 
 <body>
-    <div data-include="../../base/header.html"></div>
+	<header class="header">
+		<a class="header__logo" href="../../../index.html"><img src="../../../image/logo2.png" width="986" height="885" alt="トップページ"></a>
+		<nav class="header__nav" aria-label="メイン">
+			<ul>
+				<li><a href="../../../index.html">Home</a></li>
+				<li><a href="../../../index.html#news">News</a></li>
+				<li><a href="../../../skill.html">Skills</a></li>
+				<li><a href="../../../all_works.html" aria-current="true">All Works</a></li>
+				<li><a href="../../../contact.html">Contact</a></li>
+				<li class="is-category"><a href="../../../all_works.html?category=django">Django</a></li>
+				<li><a href="../../../all_works.html?category=web">WEB</a></li>
+			</ul>
+		</nav>
+		<button class="menu-button" type="button" data-menu-open aria-haspopup="dialog" aria-label="メニューを開く"></button>
+	</header>
 
-    <main>
-        <div class="project-info-block">
-            <p class="project-tech">React / Next.js , Django REST API</p>
-            <p class="project-name">Memo App</p>
-        </div>
-        <div class="project-hero-wrap">
-            <div class="project-hero-overlay">
-                <a href="https://memo-front.taku26841397.workers.dev/" class="hero-btn" target="_blank">Visit App</a>
-                <a href="https://github.com/taku26841397/portfolio_snippets" class="hero-btn disabled"
-                    target="_blank">GitHub</a>
-            </div>
+	<main class="project">
+		<p class="project__category">React / Next.js</p>
+		<h1>メモアプリ</h1>
+		<div class="project__links">
+			<a href="https://memo-front.taku26841397.workers.dev/" target="_blank" rel="noopener">Visit App</a>
+			<span>GitHub</span>
+		</div>
 
+		<!-- スクロールすると、次の画面が前の画面に重なる -->
+		<div class="screens" style="--ratio: 1.5">
+			<img class="is-cropped" style="--focus: 50% 60%" src="image/top1.webp" width="1024" height="942" alt="ノートパソコンの画面に、3枚の付箋が貼られたイラスト">
+			<img class="is-cropped" style="--focus: 50% 50%" src="image/top2.webp" width="1677" height="937" alt="メモ帳の画面。上に入力欄、下に追加したメモ" loading="lazy">
+		</div>
 
+		<div class="project__detail">
+			<section>
+				<h2>Overview</h2>
+				<p>React の入門として作成したシンプルなメモアプリです。メモの追加・編集・削除ができる基本的な CRUD 機能を備えており、React のコンポーネント構造や状態管理の理解を深めることを目的としています。</p>
+			</section>
+			<section>
+				<h2>Tech Stack</h2>
+				<ul>
+					<li>React</li>
+					<li>JavaScript</li>
+					<li>Python / Django REST API</li>
+					<li>PostgreSQL（データ保存）</li>
+				</ul>
+			</section>
+			<section>
+				<h2>Features</h2>
+				<ul>
+					<li>メモの追加・編集・削除</li>
+					<li>ローカルストレージによるデータ永続化</li>
+					<li>シンプルで見やすい UI</li>
+					<li>コンポーネント分割による保守性向上</li>
+					<li>React Hooks（useState / useEffect）を使用した状態管理</li>
+					<li>Supabase（PostgreSQL / DBホスティング）</li>
+				</ul>
+			</section>
+			<section>
+				<h2>Key Points</h2>
+				<p>React の基礎であるコンポーネント設計、状態管理、イベント処理を実際に手を動かしながら理解するために作成しました。小規模ながら実用的なアプリとして動作します。</p>
+			</section>
+		</div>
 
-            <div class="project-image-frame">
-                <div class="project-hero-images">
-                    <img src="image/top1.webp" alt="">
-                    <img src="image/top2.webp" alt="">
-                </div>
-            </div>
+		<a class="more" href="../../../all_works.html">作品一覧を見る</a>
+	</main>
 
-        </div>
+	<!-- ページへのリンクはヘッダーにあるので、ここでは繰り返さない -->
+	<footer class="footer">
+		<h2>Contact</h2>
+		<p><a href="mailto:taku26841397@gmail.com">taku26841397@gmail.com</a></p>
+		<p><a href="https://github.com/taku26841397">GitHub</a></p>
+		<small>&copy; 2026 Development Archive</small>
+	</footer>
 
-
-
-        <div class="project-detail">
-
-
-
-            <section class="project-section">
-                <h3>Overview</h3>
-                <p>
-                    React の入門として作成したシンプルなメモアプリです。<br>
-                    メモの追加・編集・削除ができる基本的な CRUD 機能を備えており、<br>
-                    React のコンポーネント構造や状態管理の理解を深めることを目的としています。
-                </p>
-            </section>
-
-            <section class="project-section">
-                <h3>Tech Stack</h3>
-                <ul class="tech-list">
-                    <li>React</li>
-                    <li>JavaScript</li>
-                    <li>Python / Django REST API</li>
-                    <li>PostgreSQL（データ保存）</li>
-                </ul>
-            </section>
-
-            <section class="project-section">
-                <h3>Features</h3>
-                <ul class="feature-list">
-                    <li>メモの追加・編集・削除</li>
-                    <li>ローカルストレージによるデータ永続化</li>
-                    <li>シンプルで見やすい UI</li>
-                    <li>コンポーネント分割による保守性向上</li>
-                    <li>React Hooks（useState / useEffect）を使用した状態管理</li>
-                    <li>Supabase（PostgreSQL / DBホスティング）</li>
-
-                </ul>
-            </section>
-
-            <section class="project-section">
-                <h3>Key Points</h3>
-                <p>
-                    React の基礎であるコンポーネント設計、状態管理、イベント処理を<br>
-                    実際に手を動かしながら理解するために作成しました。<br>
-                    小規模ながら実用的なアプリとして動作します。
-                </p>
-            </section>
-
-
-        </div>
-    </main>
-
-    <!-- 共通フッター -->
-    <div data-include="../../base/footer.html"></div>
-
+	<dialog class="menu" aria-label="メニュー">
+		<div class="header">
+			<button class="menu-button" type="button" data-menu-close aria-label="メニューを閉じる"></button>
+		</div>
+		<nav>
+			<ul>
+				<li><a href="../../../index.html">Home</a></li>
+				<li><a href="../../../index.html#news">News</a></li>
+				<li><a href="../../../skill.html">Skills</a></li>
+				<li><a href="../../../all_works.html" aria-current="true">All Works</a></li>
+				<li><a href="../../../contact.html">Contact</a></li>
+				<li class="is-category"><a href="../../../all_works.html?category=django">Django</a></li>
+				<li><a href="../../../all_works.html?category=web">WEB</a></li>
+			</ul>
+		</nav>
+	</dialog>
 </body>
 
 </html>

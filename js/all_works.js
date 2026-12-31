@@ -1,98 +1,39 @@
-const buttons = document.querySelectorAll(".filter-btn");
-const items = document.querySelectorAll(".project-item");
+// All Works：カテゴリ絞り込み（?category=django などのURLにも対応）
 
-buttons.forEach(btn => {
-    btn.addEventListener("click", () => {
-        const filter = btn.dataset.filter;
+const TITLES = {
+    all: "All Works",
+    django: "Django",
+    react: "React / Next.js",
+    web: "Web Site",
+};
 
-        // active クラス切り替え
-        buttons.forEach(b => b.classList.remove("now"));
-        btn.classList.add("now");
+function applyFilter(filter) {
+    if (!TITLES[filter]) filter = "all";
 
-        // 作品フィルタリング
-        items.forEach(item => {
-            const categories = item.dataset.category.split(" ");
-            if (filter === "all" || categories.includes(filter)) {
-                item.classList.remove("hide");
-            } else {
-                item.classList.add("hide");
-            }
-        });
-
+    document.querySelectorAll(".work-card[data-category]").forEach((card) => {
+        const categories = card.dataset.category.split(" ");
+        card.classList.toggle("is-hidden", filter !== "all" && !categories.includes(filter));
     });
-});
 
-function filterProjects(filter) {
-    document.querySelectorAll('.project-item').forEach(item => {
-        const categories = item.dataset.category.split(" ");
-        if (filter === 'all' || categories.includes(filter)) {
-            item.classList.remove('hide');
-        } else {
-            item.classList.add('hide');
-        }
+    document.querySelectorAll(".filter button").forEach((btn) => {
+        btn.setAttribute("aria-pressed", String(btn.dataset.filter === filter));
     });
-}
 
-
-
-document.querySelectorAll('.filter-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-        const filter = btn.dataset.filter;
-
-        // URLだけ書き換える（リロードなし）
-        history.replaceState(null, "", `?category=${filter}`);
-
-        // 絞り込み実行
-        filterProjects(filter);
-
-        // タイトル変更
-        updateTitle(filter);
-
-        // ボタンの now を付け替え
-        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('now'));
-        btn.classList.add('now');
-    });
-});
-
-
-
-
-
-
-function updateTitle(category) {
-    const titleElement = document.querySelector('.title h2');
-
-    if (category === 'all') {
-        titleElement.textContent = 'ALL WORKS';
-    } else if (category === 'django') {
-        titleElement.textContent = 'Django';
-    } else if (category === 'react') {
-        titleElement.textContent = 'React';
-    } else if (category === 'web') {
-        titleElement.textContent = 'WEB';
-    }
+    const title = document.querySelector("[data-works-title]");
+    if (title) title.textContent = TITLES[filter];
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-    const params = new URLSearchParams(window.location.search);
-    const category = params.get("category");
-
-    if (category) {
-        filterProjects(category);
-        updateTitle(category);
-
-        document.querySelectorAll('.filter-btn').forEach(btn => {
-            btn.classList.remove('now');
-            if (btn.dataset.filter === category) {
-                btn.classList.add('now');
-            }
+    document.querySelectorAll(".filter button").forEach((btn) => {
+        btn.addEventListener("click", () => {
+            const filter = btn.dataset.filter;
+            history.replaceState(null, "", filter === "all" ? location.pathname : `?category=${filter}`);
+            // 対応しているブラウザでは、残った作品が新しい場所まで動く
+            if (document.startViewTransition) document.startViewTransition(() => applyFilter(filter));
+            else applyFilter(filter);
         });
-    }
+    });
+
+    const category = new URLSearchParams(location.search).get("category");
+    applyFilter(category || "all");
 });
-
-
-
-
-
-
-

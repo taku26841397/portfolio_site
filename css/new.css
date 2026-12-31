@@ -1,0 +1,1173 @@
+@charset "utf-8";
+
+/* 新デザイン用のCSS（本棚アプリのページ以外で使う）
+   方針と見た目のルールは CLAUDE.md を参照 */
+
+:root {
+  --paper: #fff;
+  --ink: #313139;
+  --sub: #6a6a74; /* 補足の文字（使った技術、日付など） */
+  --cell: #fafafa; /* スキルのマス目 */
+  --line: #ececef;
+  /* 最初のスライドの紅茶から取った色。スライドの線と、触れたときの線に使う */
+  --tea: linear-gradient(100deg, #1d2a6b, #4a3a94 38%, #a52657 72%, #c21f30);
+  --space: clamp(20px, 3vw, 48px);
+  --section: clamp(96px, 15vw, 224px); /* まとまりとまとまりの間 */
+  --header-height: 112px;
+  --font: "Noto Sans JP", "Hiragino Sans", sans-serif;
+  --ease: cubic-bezier(.7, 0, .15, 1);
+}
+
+/* ページを移動するとき、画面をなめらかに切り替える */
+@view-transition {
+  navigation: auto;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-padding-top: 48px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body,
+h1,
+h2,
+p,
+ul,
+ol,
+dl,
+dd {
+  margin: 0;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+img {
+  display: block;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 16px/1.9 var(--font);
+  letter-spacing: .06em;
+}
+
+/* 見出しは小さく細くして、写真を主役にする */
+h1,
+h2 {
+  color: #000;
+  font-size: clamp(22px, 1.95vw, 28px);
+  font-weight: 400;
+  letter-spacing: .02em;
+  line-height: 1.5;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+a:hover,
+.text-button:hover {
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+/* ---------- ボタンとリンク ---------- */
+
+.text-button {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 14px;
+  letter-spacing: inherit;
+  cursor: pointer;
+}
+
+/* 目立つボタン。1画面に1つだけ使う。触れると、紅茶の色が左から満ちる */
+.button {
+  min-height: 56px;
+  padding: 14px 56px;
+  border: 0;
+  background: var(--tea) 0 0 / 0% 100% no-repeat #131a3f;
+  color: #fff;
+  font: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+  transition: background-size .5s var(--ease);
+}
+
+.button:hover,
+.button:focus-visible {
+  background-size: 100% 100%;
+}
+
+.button:focus-visible {
+  outline-color: var(--ink);
+}
+
+/* 次のページへ進むリンク。右端に、線と文字で置く */
+.more {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  width: fit-content;
+  margin: clamp(48px, 6vw, 88px) 0 0 auto;
+  padding: 8px 0;
+  font-size: clamp(17px, 1.5vw, 21px);
+}
+
+.more::before {
+  content: "";
+  width: 66px;
+  height: 1px;
+  background: var(--tea) 0 0 / 0% 100% no-repeat #a9a9b0;
+  transition: width .5s var(--ease), background-size .5s var(--ease);
+}
+
+/* 触れると、線が伸びて紅茶の色に変わる */
+.more:hover,
+.more:focus-visible {
+  text-decoration: none;
+}
+
+.more:hover::before,
+.more:focus-visible::before {
+  width: 110px;
+  background-size: 100% 100%;
+}
+
+/* ---------- ヘッダー ---------- */
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--header-height);
+  padding: 0 var(--space);
+}
+
+.header__logo img {
+  width: auto;
+  height: 44px;
+}
+
+.header__nav ul {
+  display: flex;
+  gap: clamp(20px, 2.6vw, 38px);
+  font-size: 13px;
+}
+
+.header__nav a {
+  display: block;
+  padding: 10px 0;
+}
+
+/* 下線は、今いるページを示す */
+.header__nav [aria-current] {
+  text-decoration: underline;
+  text-underline-offset: 8px;
+}
+
+/* ページへのリンクと、作品の分類へのリンクを線で分ける */
+.header__nav .is-category {
+  position: relative;
+  margin-left: clamp(20px, 2.6vw, 38px);
+}
+
+.header__nav .is-category::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: calc(clamp(20px, 2.6vw, 38px) * -1);
+  width: 1px;
+  height: 48px;
+  background: #a9a9b0;
+  transform: translateY(-50%);
+}
+
+/* 2本線のボタン。開くと×に変わる */
+.menu-button {
+  position: relative;
+  width: 48px;
+  height: 48px;
+  margin-right: -10px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.menu-button::before,
+.menu-button::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 8px;
+  width: 32px;
+  height: 1px;
+  background: currentColor;
+  transform: translateY(-5px);
+  transition: transform .5s var(--ease), width .3s;
+}
+
+.menu-button::after {
+  width: 20px;
+  transform: translateY(5px);
+}
+
+.menu-button:hover::after {
+  width: 32px;
+}
+
+/* 画面が広いときは項目をそのまま見せるので、開くボタンは要らない */
+.header [data-menu-open] {
+  display: none;
+}
+
+/* ---------- 最初の画面 ---------- */
+
+/* 3列それぞれの上端の高さ。登録すると、変数のまま時間差で動かせる */
+@property --col-1 {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 100%;
+}
+
+@property --col-2 {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 100%;
+}
+
+@property --col-3 {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 100%;
+}
+
+.hero {
+  position: relative;
+  display: grid;
+  grid-template-rows: 1fr auto auto 1fr;
+  justify-items: center;
+  height: calc(100svh - var(--header-height));
+  min-height: 420px;
+  padding: 0 var(--space);
+  overflow: hidden;
+  background: var(--ink);
+  color: var(--paper);
+  text-align: center;
+}
+
+.hero__slides {
+  position: absolute;
+  inset: 0;
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
+  overflow: hidden;
+  background: var(--ink);
+  clip-path: polygon(
+    0 100%, 0 var(--col-1), 33.34% var(--col-1),
+    33.34% var(--col-2), 66.67% var(--col-2),
+    66.67% var(--col-3), 100% var(--col-3), 100% 100%
+  );
+}
+
+.slide.is-prev,
+.slide.is-active {
+  --col-1: 0%;
+  --col-2: 0%;
+  --col-3: 0%;
+  visibility: visible;
+}
+
+.slide.is-active {
+  z-index: 1;
+  transition:
+    --col-1 1.1s var(--ease),
+    --col-2 1.1s .14s var(--ease),
+    --col-3 1.1s .28s var(--ease);
+}
+
+.slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.12);
+}
+
+.slide.is-active img {
+  transform: none;
+  transition: transform 6s cubic-bezier(.2, .6, .3, 1);
+}
+
+.slide.is-prev img {
+  transform: none;
+}
+
+/* 白い文字が読めるように、中央と下を暗くする。周りは写真の明るさを残す */
+.hero__slides::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background:
+    linear-gradient(to top, rgb(18 20 40 / .75), transparent 22%),
+    radial-gradient(ellipse 75% 70% at 50% 50%, rgb(18 20 40 / .56) 45%, rgb(18 20 40 / .04));
+}
+
+/* 次の写真に替わるまでの時間を、画面の下の線で見せる */
+.hero__progress {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 3;
+  height: 3px;
+  background: var(--tea);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+}
+
+.hero__progress.is-running {
+  animation: progress 6s linear;
+}
+
+@keyframes progress {
+  to {
+    transform: none;
+  }
+}
+
+.hero__title,
+.hero__role,
+.hero__toggle {
+  position: relative;
+  z-index: 3;
+}
+
+.hero__title {
+  grid-row: 2;
+  color: inherit;
+  font-size: min(9.6vw, 19svh);
+  font-weight: 300;
+  line-height: 1.12;
+  letter-spacing: .03em;
+}
+
+/* 行の外にはみ出した文字を隠し、下から1文字ずつ出す */
+.hero__line {
+  display: block;
+  padding: 0 .06em .16em;
+  margin-bottom: -.16em;
+  overflow: hidden;
+}
+
+.hero__line span {
+  display: inline-block;
+  animation: letter-up .9s calc(var(--i) * 40ms) cubic-bezier(.2, .8, .2, 1) backwards;
+}
+
+@keyframes letter-up {
+  from {
+    transform: translateY(120%);
+  }
+}
+
+.hero__role {
+  grid-row: 3;
+  margin-top: 28px;
+  font-size: clamp(14px, 1.2vw, 17px);
+}
+
+.hero__toggle {
+  grid-row: 4;
+  align-self: end;
+  justify-self: end;
+  margin-bottom: 16px;
+}
+
+/* ---------- 見出しの下に中身を置くまとまり（About / Career / News） ---------- */
+
+.block {
+  padding: var(--section) var(--space) 0;
+}
+
+.block h2 {
+  margin-bottom: clamp(28px, 3vw, 48px);
+}
+
+/* 見出しを1文字ずつ出す（動きは js/new.js）。場所は先に取っておく */
+[data-typing] .char {
+  position: relative;
+  visibility: hidden;
+}
+
+[data-typing] .char.is-shown {
+  visibility: visible;
+}
+
+/* 打っている位置を示す縦線。打ち終わると消える */
+[data-typing] .char.is-last::after {
+  content: "";
+  position: absolute;
+  top: .1em;
+  right: -.2em;
+  width: 2px;
+  height: 1.1em;
+  background: var(--tea);
+}
+
+.about__text p {
+  max-width: 50em;
+}
+
+.about__text p + p {
+  margin-top: 1.9em;
+}
+
+/* 左に年、右に文章を置く */
+.career {
+  display: grid;
+  gap: 20px;
+}
+
+.career > div {
+  display: grid;
+  grid-template-columns: 10em 1fr;
+  gap: 0 24px;
+}
+
+.career dt {
+  color: var(--sub);
+}
+
+/* ---------- Pick Up Project ---------- */
+
+.pickup {
+  padding-top: var(--section);
+}
+
+.pickup__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 40px;
+  padding: 0 var(--space) 16px;
+}
+
+/* 写真をすき間なく並べ、画面の端から端まで流す */
+.flow {
+  display: flex;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.flow li {
+  flex: none;
+  width: clamp(230px, 22vw, 400px);
+}
+
+.flow a,
+.tiles a {
+  display: block;
+}
+
+.flow img {
+  width: 100%;
+  aspect-ratio: 5 / 6;
+  object-fit: cover;
+}
+
+.flow .is-cafe {
+  object-position: 18% 50%;
+}
+
+.flow span,
+.flow small {
+  display: block;
+  padding-left: 6px;
+  line-height: 1.7;
+}
+
+.flow span {
+  margin-top: 12px;
+  font-size: 14px;
+}
+
+.flow small {
+  color: var(--sub);
+  font-size: 12px;
+}
+
+/* 触れた写真だけ、ゆっくり明るくする */
+.tiles img {
+  transition: opacity .5s;
+}
+
+.flow a:hover,
+.tiles a:hover {
+  text-decoration: none;
+}
+
+.tiles a:hover img {
+  opacity: .6;
+}
+
+.flow a:focus-visible {
+  outline-offset: -2px;
+}
+
+.pickup .more {
+  margin-right: var(--space);
+}
+
+/* ---------- 作品名を画像に重ねる（Pick Up Project / 作品一覧） ---------- */
+
+.work-card span {
+  display: block;
+  margin-top: 8px;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* マウスが使えるときだけ。スマホでは画像の下に出したままにする */
+@media (hover: hover) {
+  .flow a,
+  .work-card a {
+    position: relative;
+  }
+
+  .flow span,
+  .work-card span {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    margin: 0;
+    padding: 8px;
+    background: rgb(19 26 63 / .62);
+    color: #fff;
+    text-align: center;
+    opacity: 0;
+    transition: opacity .3s;
+  }
+
+  /* 下の技術名にはかぶせず、画像と同じ大きさにする */
+  .flow span {
+    bottom: auto;
+    aspect-ratio: 5 / 6;
+    font-size: 18px;
+  }
+
+  .flow small {
+    margin-top: 12px;
+  }
+
+  .flow a:hover span,
+  .flow a:focus-visible span,
+  .work-card a:hover span,
+  .work-card a:focus-visible span {
+    opacity: 1;
+  }
+}
+
+/* ---------- 写真を3列に並べる（News） ---------- */
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px 6px;
+}
+
+.tiles img {
+  width: 100%;
+  aspect-ratio: 10 / 7;
+  object-fit: cover;
+  background: var(--cell);
+}
+
+.tiles time,
+.tiles p {
+  display: block;
+  padding: 0 6px;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.tiles time {
+  margin-top: 12px;
+  color: var(--sub);
+  font-size: 12px;
+}
+
+/* ---------- フッター ---------- */
+
+.footer {
+  padding: var(--section) var(--space) 64px;
+  font-size: 14px;
+}
+
+.footer h2 {
+  margin-bottom: 16px;
+}
+
+.footer a {
+  display: inline-block;
+  padding: 6px 0;
+}
+
+.footer small {
+  display: block;
+  margin-top: 48px;
+  color: var(--sub);
+  font-size: 12px;
+}
+
+/* ---------- 下の階層のページで共通 ---------- */
+
+.works,
+.skills,
+.contact,
+.project {
+  padding: clamp(40px, 5vw, 80px) var(--space) 0;
+}
+
+/* ---------- 作品一覧ページ ---------- */
+
+.filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 32px;
+  margin: 20px 0 28px;
+}
+
+.filter button {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--sub);
+  font: inherit;
+  font-size: 14px;
+  letter-spacing: inherit;
+  cursor: pointer;
+}
+
+.filter button:hover {
+  color: #000;
+}
+
+/* 下線は、今どれで絞り込んでいるかを示す */
+.filter button[aria-pressed="true"] {
+  color: #000;
+  text-decoration: underline;
+  text-underline-offset: 8px;
+}
+
+/* 最初の版と同じ並べ方：小さめの画像を、縦も横も同じ間隔で置く */
+.works-list {
+  --gap: 80px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: var(--gap);
+  margin-top: 56px;
+}
+
+.work-card a {
+  position: relative;
+  display: block;
+}
+
+.work-card a:hover {
+  text-decoration: none;
+}
+
+.work-card img {
+  width: 100%;
+  aspect-ratio: 10 / 9;
+  object-fit: cover;
+}
+
+.work-card .is-cafe {
+  object-position: 18% 50%;
+}
+
+.work-card.is-hidden {
+  display: none;
+}
+
+/* 絞り込んだとき、残った作品が新しい場所まで動くように、1つずつ名前を付ける */
+.work-card:nth-child(1) { view-transition-name: work-1; }
+.work-card:nth-child(2) { view-transition-name: work-2; }
+.work-card:nth-child(3) { view-transition-name: work-3; }
+.work-card:nth-child(4) { view-transition-name: work-4; }
+.work-card:nth-child(5) { view-transition-name: work-5; }
+.work-card:nth-child(6) { view-transition-name: work-6; }
+.work-card:nth-child(7) { view-transition-name: work-7; }
+
+/* ---------- スキルページ ---------- */
+
+.skills__list {
+  display: grid;
+  gap: clamp(56px, 6vw, 88px);
+  margin-top: clamp(40px, 4vw, 64px);
+}
+
+.skills h2 {
+  margin-bottom: 14px;
+  font-size: 16px;
+  letter-spacing: .06em;
+}
+
+/* 薄いマス目に1つずつ入れる。線は隣と重ねて1本に見せる */
+.skills ul {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  padding: 0 1px 1px 0;
+}
+
+.skills li {
+  display: grid;
+  place-items: center;
+  min-height: clamp(96px, 10vw, 148px);
+  margin: 0 -1px -1px 0;
+  padding: 12px;
+  border: 1px solid var(--line);
+  background: var(--cell);
+  font-size: 14px;
+  line-height: 1.6;
+  text-align: center;
+}
+
+/* ---------- お問い合わせページ ---------- */
+
+.contact h1 {
+  margin-bottom: 20px;
+}
+
+.contact__notice a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.form {
+  display: grid;
+  gap: 40px;
+  max-width: 920px;
+  margin-top: clamp(48px, 5vw, 72px);
+}
+
+/* 左に項目名、右に入力欄 */
+.field {
+  display: grid;
+  grid-template-columns: 14em 1fr;
+  gap: 4px 24px;
+}
+
+.field label {
+  line-height: 1.7;
+}
+
+.field small {
+  margin-left: 12px;
+  color: var(--sub);
+  font-size: 12px;
+}
+
+.field__hint,
+.field__error {
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.field__hint {
+  margin-bottom: 8px;
+  color: var(--sub);
+}
+
+/* 入力中は、欄の下に紅茶の色の線が伸びる */
+.field input,
+.field textarea {
+  display: block;
+  width: 100%;
+  min-height: 52px;
+  padding: 10px 14px;
+  border: 0;
+  border-bottom: 1px solid #85858f;
+  border-radius: 0;
+  background: var(--tea) 0 100% / 0% 2px no-repeat #f5f5f7;
+  color: #000;
+  font: inherit;
+  font-size: 16px; /* これより小さいと、iPhone が入力時に画面を拡大する */
+  letter-spacing: inherit;
+  transition: background-size .5s var(--ease);
+}
+
+.field textarea {
+  resize: vertical;
+}
+
+.field input:focus,
+.field textarea:focus {
+  outline: 2px solid #131a3f;
+  outline-offset: 0;
+  background-size: 100% 2px;
+}
+
+.field [aria-invalid="true"] {
+  border-bottom: 2px solid #b3192a;
+}
+
+.field__error {
+  margin-top: 8px;
+  color: #b3192a;
+}
+
+.form .button {
+  justify-self: end;
+}
+
+.form__status:empty {
+  display: none;
+}
+
+.form__status.is-error {
+  color: #b3192a;
+}
+
+.button[aria-disabled="true"] {
+  opacity: .6;
+  cursor: progress;
+}
+
+/* ---------- 作品の詳細ページ ---------- */
+
+.project__category {
+  color: var(--sub);
+  font-size: 14px;
+}
+
+/* Visit Site / GitHub。最初の版と同じ、濃いグレーの小さなボタン（作者の指定） */
+.project__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  white-space: nowrap;
+  margin-top: clamp(32px, 4vw, 56px);
+}
+
+.project__links a {
+  padding: 6px 14px;
+  background: #404040;
+  color: #fff;
+  font-size: 12px;
+  transition: opacity .25s, transform .25s;
+}
+
+.project__links a:hover {
+  opacity: .7;
+  text-decoration: none;
+  transform: translateY(-2px);
+}
+
+.project__links a:focus-visible {
+  outline-color: var(--ink);
+}
+
+/* 公開していないリンク */
+.project__links span {
+  padding: 6px 14px;
+  background: #b5b5b5;
+  color: #fff;
+  font-size: 12px;
+}
+
+/* ログインを試すためのユーザー */
+.test-user {
+  margin-top: 24px;
+  padding: 24px;
+  background: #f5f5f7;
+  font-size: 14px;
+}
+
+.test-user div {
+  display: flex;
+  gap: .5em;
+}
+
+.test-user dd {
+  font-weight: 500;
+}
+
+/* 薄いグレーの枠の中に、画面を縦に並べる（最初の版と同じ形） */
+.screens {
+  --ratio: 2; /* 画像の幅÷高さ。作品ごとに HTML で変える */
+  display: grid;
+  gap: clamp(28px, 5vw, 80px);
+  justify-items: center;
+  margin-top: 24px;
+  padding: clamp(28px, 6vw, 96px) 0;
+  overflow: clip; /* 影を枠の外に出さない。hidden にすると、画像が上で止まらなくなる */
+  background: #f5f5f7;
+}
+
+.screens img {
+  width: 80%;
+  height: auto;
+  box-shadow: 0 16px 48px rgb(19 26 63 / .2);
+}
+
+/* ほかの画像と縦横の比が違うとき。--ratio にそろえ、--focus の位置を見せる */
+.screens .is-cropped {
+  aspect-ratio: var(--ratio);
+  object-fit: cover;
+  object-position: var(--focus, 50% 50%);
+}
+
+/* 上で止めて、次の画像を重ねる。画面の高さに収まる幅にして、下が切れないようにする */
+@media (min-width: 721px) {
+  .screens img {
+    --top: clamp(28px, 6vw, 96px);
+    position: sticky;
+    top: var(--top);
+    width: min(80%, (100svh - var(--top) * 2) * var(--ratio));
+  }
+}
+
+.project__detail {
+  display: grid;
+  gap: clamp(56px, 6vw, 88px);
+  margin-top: clamp(72px, 9vw, 136px);
+}
+
+/* 左に見出し、右に中身 */
+.project__detail section {
+  display: grid;
+  grid-template-columns: 10em minmax(0, 50em);
+  gap: 16px 24px;
+}
+
+/* 段落がいくつあっても、右の列に積む（1列のときは、その列に入る） */
+.project__detail p,
+.project__detail ul {
+  grid-column: -2;
+}
+
+.project__detail h2 {
+  font-size: clamp(18px, 1.5vw, 21px);
+}
+
+/* ---------- メニュー（959px以下） ---------- */
+
+/* 右上のボタンの位置から、円が広がって画面を覆う */
+.menu {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background:
+    radial-gradient(circle at 100% 100%, rgb(194 31 48 / .55), transparent 55%),
+    radial-gradient(circle at 0 70%, rgb(74 58 148 / .7), transparent 60%),
+    #131a3f;
+  color: #fff;
+  clip-path: circle(0 at calc(100% - 34px) 38px);
+  transition:
+    clip-path .7s var(--ease),
+    overlay .7s allow-discrete,
+    display .7s allow-discrete;
+}
+
+.menu[open] {
+  clip-path: circle(150vmax at calc(100% - 34px) 38px);
+}
+
+@starting-style {
+  .menu[open] {
+    clip-path: circle(0 at calc(100% - 34px) 38px);
+  }
+}
+
+.menu::backdrop {
+  background: none;
+}
+
+.menu .header {
+  justify-content: flex-end;
+}
+
+.menu[open] .menu-button::before {
+  transform: rotate(45deg);
+}
+
+.menu[open] .menu-button::after {
+  width: 32px;
+  transform: rotate(-45deg);
+}
+
+@starting-style {
+  .menu[open] .menu-button::before {
+    transform: translateY(-5px);
+  }
+
+  .menu[open] .menu-button::after {
+    transform: translateY(5px);
+  }
+}
+
+.menu nav {
+  padding: 2svh var(--space) 40px;
+}
+
+.menu li {
+  overflow: hidden;
+}
+
+.menu nav a {
+  display: block;
+  width: fit-content;
+  padding: 1svh 0;
+  font-size: clamp(28px, 5.4svh, 48px);
+  font-weight: 300;
+  line-height: 1.4;
+}
+
+.menu [aria-current] {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 8px;
+}
+
+/* 作品の分類は、ひと回り小さくして分ける */
+.menu .is-category {
+  margin-top: 4svh;
+}
+
+.menu .is-category a,
+.menu .is-category + li a {
+  font-size: 20px;
+}
+
+/* 項目は上から順に、下からせり上がる */
+.menu[open] nav a {
+  animation: letter-up .8s calc(.2s + var(--i) * 60ms) cubic-bezier(.2, .8, .2, 1) backwards;
+}
+
+.menu :focus-visible {
+  outline-offset: -2px;
+}
+
+/* 開いている間は後ろのページを動かさない */
+html:has(.menu[open]) {
+  overflow: hidden;
+}
+
+/* ---------- 狭い画面 ---------- */
+
+@media (max-width: 959px) {
+  :root {
+    --header-height: 76px;
+  }
+
+  .header__nav {
+    display: none;
+  }
+
+  .header [data-menu-open] {
+    display: block;
+  }
+}
+
+@media (max-width: 1000px) {
+  .skills ul {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 720px) {
+  body {
+    font-size: 15px;
+    letter-spacing: .04em;
+  }
+
+  .career > div,
+  .field,
+  .project__detail section {
+    grid-template-columns: 1fr;
+  }
+
+  .form .button {
+    width: 100%;
+  }
+
+  .flow li {
+    width: 58vw;
+  }
+
+  .tiles,
+  .skills ul {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .project__links {
+    gap: 8px;
+  }
+
+  .screens img {
+    width: 88%;
+  }
+
+  .tiles {
+    gap: 28px 6px;
+  }
+
+  .works-list {
+    --gap: 32px;
+    grid-template-columns: repeat(2, 1fr);
+    margin-top: 32px;
+  }
+}
+
+/* ---------- 動きを減らす設定の人には、動かさずに見せる ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after,
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+    transition: none !important;
+  }
+}
