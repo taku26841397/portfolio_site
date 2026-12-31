@@ -17,7 +17,7 @@
 
 <body>
 	<header class="header">
-		<a class="header__logo" href="index.html"><img src="image/logo2.png" width="986" height="885" alt="トップページ"></a>
+		<a class="header__logo" href="index.html"><img src="image/logo2.webp" width="986" height="885" alt="トップページ"></a>
 		<nav class="header__nav" aria-label="メイン">
 			<ul>
 				<li><a href="index.html" aria-current="page">Home</a></li>
@@ -35,10 +35,11 @@
 	<main>
 		<!-- 最初の画面：写真が3列で時間差をつけて入れ替わる（動きは js/new.js と css/new.css） -->
 		<div class="hero">
+			<!-- 2枚目からは、ページを開き終わってから js/new.js が読み込む（data-src） -->
 			<div class="hero__slides" data-slides>
 				<div class="slide is-active"><img src="image/top_2.webp" width="1920" height="1280" alt=""></div>
-				<div class="slide"><img src="image/top_3.webp" width="1920" height="1280" alt=""></div>
-				<div class="slide"><img src="image/top_1.webp" width="1920" height="1358" alt=""></div>
+				<div class="slide"><img data-src="image/top_3.webp" width="1920" height="1280" alt=""></div>
+				<div class="slide"><img data-src="image/top_1.webp" width="1920" height="1358" alt=""></div>
 			</div>
 			<div class="hero__progress" data-slides-progress></div>
 			<h1 class="hero__title" aria-label="Development Archive">
@@ -104,7 +105,7 @@
 				</li>
 				<li>
 					<a href="project/htmlcss/ryokan/index.html">
-						<img src="image/ryokan_picture.png" alt="">
+						<img src="image/ryokan_picture.webp" alt="">
 						<span>旅館サイト</span>
 						<small>HTML / CSS</small>
 					</a>
@@ -160,7 +161,7 @@
 				</li>
 				<li>
 					<a href="project/django/todo/index.html">
-						<img src="image/info_todo.png" alt="" loading="lazy">
+						<img src="image/info_todo.webp" alt="" loading="lazy">
 						<time datetime="2026-06-03">2026.06.03</time>
 						<p>Todoアプリを作成しました。</p>
 					</a>

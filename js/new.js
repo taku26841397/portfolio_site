@@ -84,9 +84,21 @@ if (slidesBox) {
         progress.classList.add("is-running");
     };
 
+    // 2枚目からの写真は、ほかの読み込みのじゃまをしないように、ページを開き終わってから読む
+    const loadRest = () => {
+        slidesBox.querySelectorAll("img[data-src]").forEach((img) => {
+            img.src = img.dataset.src;
+            img.removeAttribute("data-src");
+        });
+    };
+    if (document.readyState === "complete") loadRest();
+    else addEventListener("load", loadRest, { once: true });
+
     const next = () => {
         restartProgress();
         if (document.hidden) return; // 見ていない間は進めない
+        const nextImage = slides[(current + 1) % slides.length].querySelector("img");
+        if (!nextImage.complete || !nextImage.naturalWidth) return; // 届いていなければ、今の写真のまま待つ
         slides.forEach((slide) => slide.classList.remove("is-prev"));
         slides[current].classList.replace("is-active", "is-prev");
         current = (current + 1) % slides.length;
