@@ -1036,6 +1036,18 @@ a:hover,
   grid-column: -2;
 }
 
+/* 箇条書きだとわかるように、先頭に点を付ける。折り返した行は、点の右にそろう */
+.project__detail ul {
+  display: grid;
+  gap: 6px;
+  padding-left: 1.2em;
+  list-style: disc;
+}
+
+.project__detail li::marker {
+  color: #404040;
+}
+
 .project__detail h2 {
   font-size: clamp(18px, 1.5vw, 21px);
 }
