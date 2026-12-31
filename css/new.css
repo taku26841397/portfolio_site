@@ -1023,6 +1023,12 @@ a:hover,
   margin-top: clamp(32px, 4vw, 56px);
 }
 
+/* 画像の動きを止めるボタンは、右端に置く */
+.project__links .text-button {
+  align-self: center;
+  margin-left: auto;
+}
+
 .project__links a {
   padding: 6px 14px;
   background: #404040;

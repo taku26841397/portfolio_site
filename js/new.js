@@ -263,3 +263,53 @@ if (screens.length > 1 && !reducedMotion) {
     addEventListener("resize", requestUpdate);
     update();
 }
+
+/* ---------- 作品詳細：止まった画像を、動く画像に替える ---------- */
+const motionImages = [...document.querySelectorAll("[data-motion]")];
+if (motionImages.length) {
+    const toggle = document.querySelector("[data-motion-toggle]");
+    const small = matchMedia("(max-width: 720px)").matches; // スマホには小さい版
+    const stills = new Map(motionImages.map((img) => [img, img.getAttribute("src")]));
+    let playing = false;
+
+    const play = async (img) => {
+        const moving = small ? img.dataset.motionSmall : img.dataset.motion;
+        const loader = new Image();
+        loader.src = moving;
+        try {
+            await loader.decode(); // 全部届いてから替えるので、途中で空白にならない
+            if (playing) img.src = moving;
+        } catch {
+            // 読み込めないときは、止まった画像のままにする
+        }
+    };
+
+    // 重いので、画面に近づいた画像から読み込む
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            observer.unobserve(entry.target);
+            play(entry.target);
+        });
+    }, { rootMargin: "200px 0px" });
+
+    const setMotion = (on) => {
+        playing = on;
+        showToggle(toggle, on, "animation");
+        motionImages.forEach((img) => {
+            if (on) return observer.observe(img);
+            observer.unobserve(img);
+            img.src = stills.get(img);
+        });
+    };
+
+    toggle.addEventListener("click", () => {
+        setMotion(!playing);
+        showSignal(document.querySelector(".screens"), playing);
+    });
+    toggle.hidden = false;
+    // 動きを減らす設定の人には、押すまで動かさない
+    if (reducedMotion) setMotion(false);
+    else if (document.readyState === "complete") setMotion(true);
+    else addEventListener("load", () => setMotion(true), { once: true });
+}
