@@ -1,34 +1,18 @@
-<header>
-    <div id="header_area">
-
-        <h1>
-            <a href="../../../index.html">
-                <img src="/image/logo2.png" class="spin" alt="Development Archive Logo">
-            </a>
-        </h1>
-
-        <nav>
-            <!-- ハンバーガーメニュー -->
-            <input id="sp_gnavi_check" type="checkbox">
-            <label id="sp_gnavi_btn" for="sp_gnavi_check"><span></span></label>
-
-            <!-- PC / SP 共通ナビ -->
-            <div id="gnavi">
-                <ul>
-                    <li><a href="../../../index.html">Home</a></li>
-                    <li><a href="../../../index.html#info">NEWS</a></li>
-                    <li><a href="../../../skill.html">Skills</a></li>
-                    <li><a href="../../../all_works.html">All Works</a></li>
-                    <li><a href="../../../contact.html">Contact</a></li>
-                    <li class="with-line hd"><a href="../../../all_works.html?category=django">Django</a></li>
-                    <li class="hd"><a href="../../../all_works.html?category=web">WEB</a></li>
-
-                </ul>
-            </div>
-
-            <!-- CTAボタン（PCのみ表示） -->
-            <!-- <a class="cta-btn" href="/contact/index.html">Get Proposal</a> -->
+<header class="site-header is-solid">
+    <div class="container site-header__inner">
+        <a class="brand" href="../../../index.html">
+            <img src="../../../image/logo2.png" alt="">
+            <span>Development Archive</span>
+        </a>
+        <button class="nav-toggle" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="site-nav"><span></span></button>
+        <nav class="site-nav" id="site-nav" aria-label="グローバルナビゲーション">
+            <ul>
+                <li><a data-nav="home" href="../../../index.html">Home</a></li>
+                <li><a data-nav="works" href="../../../all_works.html">Works</a></li>
+                <li><a data-nav="skills" href="../../../skill.html">Skills</a></li>
+                <li><a data-nav="news" href="../../../index.html#news">News</a></li>
+                <li class="nav-cta"><a data-nav="contact" href="../../../contact.html">Contact</a></li>
+            </ul>
         </nav>
-
     </div>
 </header>
