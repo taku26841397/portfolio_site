@@ -18,7 +18,7 @@
 
 <body>
 	<header class="header">
-		<a class="header__logo" href="index.html"><img src="image/logo2.png" width="986" height="885" alt="トップページ"></a>
+		<a class="header__logo" href="index.html"><img src="image/logo2.webp" width="986" height="885" alt="トップページ"></a>
 		<nav class="header__nav" aria-label="メイン">
 			<ul>
 				<li><a href="index.html">Home</a></li>
@@ -34,7 +34,13 @@
 	</header>
 
 	<main class="works">
-		<h1>All Works</h1>
+		<div class="works__head">
+			<h1>All Works</h1>
+			<nav class="switch" aria-label="作り方で切り替える">
+				<a href="all_works.html" aria-current="page">Handmade</a>
+				<a href="ai_works.html">AI-made</a>
+			</nav>
+		</div>
 
 		<div class="filter" role="group" aria-label="作品の絞り込み">
 			<button type="button" data-filter="all" aria-pressed="true">ALL</button>

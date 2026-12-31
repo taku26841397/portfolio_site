@@ -19,6 +19,10 @@ function applyFilter(filter) {
         btn.setAttribute("aria-pressed", String(btn.dataset.filter === filter));
     });
 
+    // 1つも残らないときは、その旨を表示する（AIの作品ページ）
+    const empty = document.querySelector("[data-works-empty]");
+    if (empty) empty.hidden = Boolean(document.querySelector(".work-card:not(.is-hidden)"));
+
     const title = document.querySelector("[data-works-title]");
     if (title) title.textContent = TITLES[filter];
 }

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>風灯カフェ｜Development Archive</title>
+	<meta name="description" content="AIを使って制作した、架空のカフェのサイトの概要です。">
+	<link rel="icon" href="../../../favicon.ico">
+	<link rel="apple-touch-icon" href="../../../apple-touch-icon.png" sizes="180x180">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="../../../css/new.css">
+	<script src="../../../js/new.js" defer></script>
+</head>
+
+<body>
+	<header class="header">
+		<a class="header__logo" href="../../../index.html"><img src="../../../image/logo2.webp" width="986" height="885" alt="トップページ"></a>
+		<nav class="header__nav" aria-label="メイン">
+			<ul>
+				<li><a href="../../../index.html">Home</a></li>
+				<li><a href="../../../index.html#news">News</a></li>
+				<li><a href="../../../skill.html">Skills</a></li>
+				<li><a href="../../../all_works.html" aria-current="true">All Works</a></li>
+				<li><a href="../../../contact.html">Contact</a></li>
+				<li class="is-category"><a href="../../../all_works.html?category=django">Django</a></li>
+				<li><a href="../../../all_works.html?category=web">WEB</a></li>
+			</ul>
+		</nav>
+		<button class="menu-button" type="button" data-menu-open aria-haspopup="dialog" aria-label="メニューを開く"></button>
+	</header>
+
+	<main class="project">
+		<p class="project__category">WEB</p>
+		<h1>風灯カフェ</h1>
+		<div class="project__links">
+			<a href="https://futo-cafe-by-claude.pages.dev/" target="_blank" rel="noopener">Visit Site</a>
+		</div>
+
+		<!-- スクロールすると、次の画面が前の画面に重なる -->
+		<div class="screens" style="--ratio: 1.98">
+			<img src="image/top1.webp" width="1279" height="646" alt="トップの画面。左に「風のある夜に、灯りをひとつ。」の文字、右に提灯の形に切り抜いた店内の写真">
+			<img src="image/top2.webp" width="1279" height="646" alt="店内を紹介する画面。左にテーブル席の写真、右に縦書きの説明" loading="lazy">
+			<img src="image/top3.webp" width="1279" height="646" alt="ご予約の画面。左に空き具合のカレンダー、右に時間、人数、席を選ぶ欄" loading="lazy">
+		</div>
+
+		<div class="project__detail">
+			<section>
+				<h2>Overview</h2>
+				<p>夜にだけ開く架空のカフェ「風灯カフェ」のサイトです。AIの Claude を使って制作しました。</p>
+			</section>
+			<section>
+				<h2>Tech Stack</h2>
+				<ul>
+					<li>HTML / CSS</li>
+					<li>JavaScript</li>
+					<li>Claude（AI）</li>
+					<li>Unsplash（写真）</li>
+				</ul>
+			</section>
+			<section>
+				<h2>Features</h2>
+				<ul>
+					<li>短冊を選ぶと写真と説明が入れ替わる、今夜のおすすめ</li>
+					<li>引き戸が開くように切り替わる、店内の写真スライド</li>
+					<li>読んでいる分類を目次に示す、お品書きページ</li>
+					<li>カレンダーから日を選び、3段階で進むご予約フォーム</li>
+				</ul>
+			</section>
+			<section>
+				<h2>Key Points</h2>
+				<p>店名の「灯」に合わせて、風に揺れる提灯や、スクロールに合わせて店内に明かりが広がる動きを取り入れています。</p>
+				<p>カレンダーは矢印キーでも日を選べます。端末で動きを減らす設定にしている場合は、アニメーションを抑えます。</p>
+			</section>
+		</div>
+
+		<a class="more" href="../../../ai_works.html">作品一覧を見る</a>
+	</main>
+
+	<!-- ページへのリンクはヘッダーにあるので、ここでは繰り返さない -->
+	<footer class="footer">
+		<h2>Contact</h2>
+		<p><a href="mailto:taku26841397@gmail.com">taku26841397@gmail.com</a></p>
+		<p><a href="https://github.com/taku26841397">GitHub</a></p>
+		<small>&copy; 2026 Development Archive</small>
+	</footer>
+
+	<dialog class="menu" aria-label="メニュー">
+		<div class="header">
+			<button class="menu-button" type="button" data-menu-close aria-label="メニューを閉じる"></button>
+		</div>
+		<nav>
+			<ul>
+				<li><a href="../../../index.html">Home</a></li>
+				<li><a href="../../../index.html#news">News</a></li>
+				<li><a href="../../../skill.html">Skills</a></li>
+				<li><a href="../../../all_works.html" aria-current="true">All Works</a></li>
+				<li><a href="../../../contact.html">Contact</a></li>
+				<li class="is-category"><a href="../../../all_works.html?category=django">Django</a></li>
+				<li><a href="../../../all_works.html?category=web">WEB</a></li>
+			</ul>
+		</nav>
+	</dialog>
+</body>
+
+</html>

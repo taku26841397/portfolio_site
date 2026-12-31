@@ -662,6 +662,43 @@ a:hover,
 
 /* ---------- 作品一覧ページ ---------- */
 
+/* 左に見出し、右に「手作り / AI」の切り替え */
+.works__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+}
+
+.switch {
+  display: flex;
+  border: 1px solid #404040;
+  font-size: 13px;
+}
+
+.switch a {
+  min-width: 104px;
+  padding: 7px 18px;
+  text-align: center;
+  transition: background-color .25s, color .25s;
+}
+
+.switch a:hover {
+  background: #ececef;
+  text-decoration: none;
+}
+
+/* 塗りつぶしは、今見ているほうを示す */
+.switch a[aria-current] {
+  background: #404040;
+  color: #fff;
+}
+
+.works__empty {
+  color: var(--sub);
+}
+
 .filter {
   display: flex;
   flex-wrap: wrap;
@@ -930,9 +967,10 @@ a:hover,
 /* 薄いグレーの枠の中に、画面を縦に並べる（最初の版と同じ形） */
 .screens {
   --ratio: 2; /* 画像の幅÷高さ。作品ごとに HTML で変える */
-  display: grid;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   gap: clamp(28px, 5vw, 80px);
-  justify-items: center;
   margin-top: 24px;
   padding: clamp(28px, 6vw, 96px) 0;
   overflow: clip; /* 影を枠の外に出さない。hidden にすると、画像が上で止まらなくなる */

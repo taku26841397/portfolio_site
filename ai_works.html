@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>All Works（AI）｜Development Archive</title>
+	<meta name="description" content="AIを使って制作した作品の一覧です。">
+	<link rel="icon" href="favicon.ico">
+	<link rel="apple-touch-icon" href="apple-touch-icon.png" sizes="180x180">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="css/new.css">
+	<script src="js/new.js" defer></script>
+	<script src="js/all_works.js" defer></script>
+</head>
+
+<body>
+	<header class="header">
+		<a class="header__logo" href="index.html"><img src="image/logo2.webp" width="986" height="885" alt="トップページ"></a>
+		<nav class="header__nav" aria-label="メイン">
+			<ul>
+				<li><a href="index.html">Home</a></li>
+				<li><a href="index.html#news">News</a></li>
+				<li><a href="skill.html">Skills</a></li>
+				<li><a href="all_works.html" aria-current="page">All Works</a></li>
+				<li><a href="contact.html">Contact</a></li>
+				<li class="is-category"><a href="all_works.html?category=django">Django</a></li>
+				<li><a href="all_works.html?category=web">WEB</a></li>
+			</ul>
+		</nav>
+		<button class="menu-button" type="button" data-menu-open aria-haspopup="dialog" aria-label="メニューを開く"></button>
+	</header>
+
+	<main class="works">
+		<div class="works__head">
+			<h1>All Works</h1>
+			<nav class="switch" aria-label="作り方で切り替える">
+				<a href="all_works.html">Handmade</a>
+				<a href="ai_works.html" aria-current="page">AI-made</a>
+			</nav>
+		</div>
+
+		<div class="filter" role="group" aria-label="作品の絞り込み">
+			<button type="button" data-filter="all" aria-pressed="true">ALL</button>
+			<button type="button" data-filter="django" aria-pressed="false">Django</button>
+			<button type="button" data-filter="react" aria-pressed="false">React / Next.js</button>
+			<button type="button" data-filter="web" aria-pressed="false">WEB</button>
+		</div>
+
+		<ul class="works-list">
+			<li class="work-card" data-category="web">
+				<a href="project/ai/futo_cafe/index.html">
+					<img src="image/futo_cafe.webp" alt="" loading="lazy">
+					<span>風灯カフェ</span>
+				</a>
+			</li>
+		</ul>
+		<p class="works__empty" data-works-empty hidden>この分類の作品は、まだありません。</p>
+	</main>
+
+	<!-- ページへのリンクはヘッダーにあるので、ここでは繰り返さない -->
+	<footer class="footer">
+		<h2>Contact</h2>
+		<p><a href="mailto:taku26841397@gmail.com">taku26841397@gmail.com</a></p>
+		<p><a href="https://github.com/taku26841397">GitHub</a></p>
+		<small>&copy; 2026 Development Archive</small>
+	</footer>
+
+	<dialog class="menu" aria-label="メニュー">
+		<div class="header">
+			<button class="menu-button" type="button" data-menu-close aria-label="メニューを閉じる"></button>
+		</div>
+		<nav>
+			<ul>
+				<li><a href="index.html">Home</a></li>
+				<li><a href="index.html#news">News</a></li>
+				<li><a href="skill.html">Skills</a></li>
+				<li><a href="all_works.html" aria-current="page">All Works</a></li>
+				<li><a href="contact.html">Contact</a></li>
+				<li class="is-category"><a href="all_works.html?category=django">Django</a></li>
+				<li><a href="all_works.html?category=web">WEB</a></li>
+			</ul>
+		</nav>
+	</dialog>
+</body>
+
+</html>
