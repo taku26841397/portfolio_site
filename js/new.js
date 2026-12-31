@@ -176,3 +176,37 @@ if (flow) {
     toggle.hidden = false;
     showState();
 }
+
+/* ---------- 作品詳細：重なった画像を、カードの束のように奥へ下げる ---------- */
+const screens = [...document.querySelectorAll(".screens img")];
+if (screens.length > 1 && !reducedMotion) {
+    // その画像が、前の画像をどれだけ覆ったか（0〜1）
+    const coveredBy = (img) => {
+        const stop = parseFloat(getComputedStyle(img).top); // 止まる位置
+        const left = img.getBoundingClientRect().top - stop; // 止まるまでの残り
+        return Math.min(Math.max(1 - left / img.offsetHeight, 0), 1);
+    };
+
+    const update = () => {
+        let depth = 0;
+        // 後ろの画像から順に足すと、「上に何枚載っているか」になる
+        [...screens].reverse().forEach((img) => {
+            const covered = coveredBy(img);
+            img.style.setProperty("--depth", depth.toFixed(3));
+            depth += covered;
+        });
+    };
+
+    let waiting = false;
+    const requestUpdate = () => {
+        if (waiting) return;
+        waiting = true;
+        requestAnimationFrame(() => {
+            waiting = false;
+            update();
+        });
+    };
+    addEventListener("scroll", requestUpdate, { passive: true });
+    addEventListener("resize", requestUpdate);
+    update();
+}

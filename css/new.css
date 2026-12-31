@@ -954,11 +954,28 @@ a:hover,
 
 /* 上で止めて、次の画像を重ねる。画面の高さに収まる幅にして、下が切れないようにする */
 @media (min-width: 721px) {
+  .screens {
+    --count: 2; /* 画像の枚数 */
+    --step: 22px; /* 重ねるときに、1枚ごとに下へずらす幅 */
+  }
+
+  .screens:has(img:nth-child(3)) { --count: 3; }
+
+  .screens img:nth-child(1) { --i: 0; }
+  .screens img:nth-child(2) { --i: 1; }
+  .screens img:nth-child(3) { --i: 2; }
+
+  /* カードの束に見せる：前の画像の上端を残して重ね、覆われた画像は奥へ下げる
+     --depth（上に何枚載っているか）は js/new.js がスクロールに合わせて変える */
   .screens img {
     --top: clamp(28px, 6vw, 96px);
     position: sticky;
-    top: var(--top);
-    width: min(80%, (100svh - var(--top) * 2) * var(--ratio));
+    top: calc(var(--top) + var(--step) * var(--i));
+    width: min(80%, (100svh - var(--top) * 2 - var(--step) * (var(--count) - 1)) * var(--ratio));
+    margin-bottom: calc(var(--step) * (var(--count) - 1 - var(--i))); /* 最後まで、ずらした形のまま動かす */
+    transform: scale(calc(1 - var(--depth, 0) * .05));
+    transform-origin: 50% 0;
+    filter: brightness(calc(1 - var(--depth, 0) * .1));
   }
 }
 
