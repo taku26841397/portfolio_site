@@ -13,7 +13,7 @@
   --tea: linear-gradient(100deg, #1d2a6b, #4a3a94 38%, #a52657 72%, #c21f30);
   --space: clamp(20px, 3vw, 48px);
   --section: clamp(96px, 15vw, 224px); /* まとまりとまとまりの間 */
-  --header-height: 112px;
+  --header-height: 76px;
   --font: "Noto Sans JP", "Hiragino Sans", sans-serif;
   --ease: cubic-bezier(.7, 0, .15, 1);
 }
@@ -203,7 +203,7 @@ a:hover,
   top: 50%;
   left: calc(clamp(20px, 2.6vw, 38px) * -1);
   width: 1px;
-  height: 48px;
+  height: 32px;
   background: #a9a9b0;
   transform: translateY(-50%);
 }
@@ -1151,7 +1151,7 @@ html:has(.menu[open]) {
 
 @media (max-width: 959px) {
   :root {
-    --header-height: 76px;
+    --header-height: 64px;
   }
 
   .header__nav {
