@@ -106,6 +106,103 @@ a:hover,
   cursor: pointer;
 }
 
+/* 動きを止める・動かすボタン。押せるとわかるように枠を付け、停止・再生の印を添える */
+.motion-toggle,
+.project__links .motion-toggle {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 78px;
+  min-height: 28px;
+  padding: 0 11px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-size: 10px;
+  letter-spacing: .12em;
+  transition: background-color .25s, color .25s, transform .25s;
+}
+
+.motion-toggle[hidden] {
+  display: none;
+}
+
+/* 見た目は小さいまま、指で押せる範囲だけ上下に広げる */
+.motion-toggle::after {
+  content: "";
+  position: absolute;
+  inset: -8px 0;
+}
+
+/* 印は1つの図形で描き、停止（2本線）と再生（三角）の間をなめらかに変える */
+.motion-toggle::before,
+.motion-signal::before {
+  content: "";
+  flex: none;
+  width: 8px;
+  height: 9px;
+  background: currentColor;
+  clip-path: polygon(0 0, 50% 25%, 50% 75%, 50% 75%, 50% 25%, 100% 50%, 100% 50%, 0 100%);
+  transition: clip-path .3s var(--ease);
+}
+
+.motion-toggle.is-playing::before,
+.motion-signal.is-pause::before {
+  clip-path: polygon(0 0, 34% 0, 34% 100%, 66% 100%, 66% 0, 100% 0, 100% 100%, 0 100%);
+}
+
+.motion-toggle:hover {
+  background: #404040;
+  color: #fff;
+  text-decoration: none;
+}
+
+.motion-toggle:active {
+  transform: scale(.94);
+}
+
+/* 写真の上でも、ボタンの形が見えるようにする */
+.hero__toggle {
+  background: rgb(18 20 40 / .45);
+  backdrop-filter: blur(8px);
+}
+
+.hero__toggle:hover {
+  background: #fff;
+  color: var(--ink);
+}
+
+/* 押した瞬間に、画像の中央へ大きな印を出す（位置は js/new.js が決める） */
+.motion-signal {
+  position: fixed;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  margin: -36px 0 0 -36px;
+  border-radius: 50%;
+  background: rgb(18 20 40 / .72);
+  color: #fff;
+  pointer-events: none;
+  animation: motion-signal .9s cubic-bezier(.2, .8, .2, 1) forwards;
+}
+
+.motion-signal::before {
+  width: 23px;
+  height: 26px;
+}
+
+.motion-signal:not(.is-pause)::before {
+  margin-left: 5px; /* 三角は左に寄って見えるので、右へずらす */
+}
+
+@keyframes motion-signal {
+  0% { opacity: 0; transform: scale(.6); }
+  20%, 55% { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: scale(1.35); }
+}
+
 /* 目立つボタン。1画面に1つだけ使う。触れると、紅茶の色が左から満ちる */
 .button {
   min-height: 56px;
@@ -357,6 +454,11 @@ a:hover,
 
 .hero__progress.is-running {
   animation: progress 6s linear;
+}
+
+/* 止めた位置で線も止める */
+.hero__progress.is-paused {
+  animation-play-state: paused;
 }
 
 @keyframes progress {

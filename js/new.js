@@ -2,6 +2,31 @@
 
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+/* ---------- 動きを止める・動かすボタン（3か所で共通） ---------- */
+// 見た目は1語だけにし、何が動くのかは読み上げ用の名前で伝える
+const showToggle = (button, playing, target) => {
+    button.textContent = playing ? "PAUSE" : "PLAY";
+    button.setAttribute("aria-label", `${playing ? "Pause" : "Play"} ${target}`);
+    button.classList.toggle("is-playing", playing);
+};
+
+// 押した瞬間に、画像の見えている部分の中央へ、停止・再生の印を大きく出す
+const showSignal = (area, playing) => {
+    document.querySelector(".motion-signal")?.remove(); // 続けて押したときに重ねない
+    const box = area.getBoundingClientRect();
+    const top = Math.max(box.top, 0);
+    const bottom = Math.min(box.bottom, innerHeight);
+    if (bottom - top < 72) return; // 画像がほとんど見えていないときは出さない
+    const signal = document.createElement("div");
+    signal.className = "motion-signal";
+    signal.classList.toggle("is-pause", !playing);
+    signal.setAttribute("aria-hidden", "true");
+    signal.style.left = `${box.left + box.width / 2}px`;
+    signal.style.top = `${(top + bottom) / 2}px`;
+    document.body.append(signal);
+    setTimeout(() => signal.remove(), 900); // css/new.css の motion-signal の秒数と合わせる
+};
+
 /* ---------- メニュー ---------- */
 // Escキーで閉じる動きとフォーカスの管理は <dialog> に任せる
 const menu = document.querySelector(".menu");
@@ -76,6 +101,9 @@ if (slidesBox) {
     const progress = document.querySelector("[data-slides-progress]");
     let current = 0;
     let timer = null;
+    let startedAt = 0; // 今の写真の時間を数え始めた時刻
+    let remaining = INTERVAL; // 次の写真に替わるまでの残り
+    let frozen = []; // 止めている間の、写真の動き
 
     // 時間の線を最初から伸ばし直す
     const restartProgress = () => {
@@ -94,8 +122,16 @@ if (slidesBox) {
     if (document.readyState === "complete") loadRest();
     else addEventListener("load", loadRest, { once: true });
 
+    // 残り時間のあとに次へ進む
+    const wait = () => {
+        startedAt = performance.now();
+        timer = setTimeout(next, remaining);
+    };
+
     const next = () => {
+        remaining = INTERVAL;
         restartProgress();
+        wait();
         if (document.hidden) return; // 見ていない間は進めない
         const nextImage = slides[(current + 1) % slides.length].querySelector("img");
         if (!nextImage.complete || !nextImage.naturalWidth) return; // 届いていなければ、今の写真のまま待つ
@@ -106,17 +142,29 @@ if (slidesBox) {
     };
 
     const setPlaying = (playing) => {
-        clearInterval(timer);
-        timer = playing ? setInterval(next, INTERVAL) : null;
-        if (playing) restartProgress();
-        else progress.classList.remove("is-running");
-        toggle.textContent = playing ? "写真の切り替えを止める" : "写真の切り替えを始める";
+        if (playing) {
+            // 止めたところから続ける
+            frozen.forEach((animation) => animation.play());
+            frozen = [];
+            progress.classList.add("is-running");
+            wait();
+        } else {
+            clearTimeout(timer);
+            timer = null;
+            if (startedAt) remaining = Math.max(remaining - (performance.now() - startedAt), 0);
+            // 写真がゆっくり動いている途中でも、その場で止める（切り替わりの途中なら、切り替えは最後まで見せる）
+            frozen = slidesBox.getAnimations({ subtree: true })
+                .filter((animation) => animation.transitionProperty === "transform");
+            frozen.forEach((animation) => animation.pause());
+        }
+        progress.classList.toggle("is-paused", !playing);
+        showToggle(toggle, playing, "slideshow");
     };
 
     toggle.addEventListener("click", () => {
         const start = timer === null;
         setPlaying(start);
-        if (start) next(); // 押したらすぐ動きがわかるようにする
+        showSignal(slidesBox, start);
     });
 
     toggle.hidden = false;
@@ -144,16 +192,20 @@ if (flow) {
     let playing = !reducedMotion;
     let resting = false; // マウスやキーボードで見ている間は休む
     let position = 0;
+    let speed = playing ? SPEED : 0;
     let last = 0;
 
     const step = (now) => {
         const seconds = Math.min(now - last, 100) / 1000; // タブを離れて戻ったときに飛ばない
         last = now;
-        if (playing && !resting) {
+        // 急に止めず、ゆっくり止まり、ゆっくり動き出す
+        const target = playing && !resting ? SPEED : 0;
+        speed += (target - speed) * (1 - Math.exp(-5 * seconds));
+        if (target || speed > 1) {
             const loop = flow.children[count].offsetLeft - flow.children[0].offsetLeft;
             // 指で送られていたら、その位置から続ける
             if (Math.abs(flow.scrollLeft - position) > 2) position = flow.scrollLeft;
-            position = (position + SPEED * seconds) % loop;
+            position = (position + speed * seconds) % loop;
             flow.scrollLeft = position;
         }
         requestAnimationFrame(step);
@@ -161,11 +213,12 @@ if (flow) {
     requestAnimationFrame(step);
 
     const showState = () => {
-        toggle.textContent = playing ? "作品の流れを止める" : "作品を流す";
+        showToggle(toggle, playing, "scrolling");
     };
     toggle.addEventListener("click", () => {
         playing = !playing;
         showState();
+        showSignal(flow, playing);
     });
 
     flow.addEventListener("pointerenter", () => (resting = true));
